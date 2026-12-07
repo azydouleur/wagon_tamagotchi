@@ -9,7 +9,8 @@ $quiz-border: #e0e6e2;
   justify-content: center;
   align-items: flex-start;
   padding: 32px clamp(12px, 5vw, 28px); // narrower margins on small phones
-  background-color: $quiz-bg;
+  // Same gradient as the home page (.home)
+  background: linear-gradient(180deg, #4b6a8f 0%, #2b3550 50%, #1b1a2c 100%);
 }
 
 .quiz-empty,
@@ -82,16 +83,53 @@ $quiz-border: #e0e6e2;
     gap: clamp(18px, 6vw, 26px);
   }
 
+  // Reserve room for ~3 title lines so the card keeps a stable height
+  &__question {
+    min-height: 120px;
+  }
+
+  // Grid + 1fr rows: the 4 answers all get the height of the tallest one
   &__answers {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-auto-rows: 1fr;
     gap: 10px;
+  }
+
+  // Question card: transparent, directly on the page gradient (like the home page).
+  // Always as tall as the screen allows; VALIDATE sits at the bottom like a footer.
+  &--question {
+    min-height: calc(100dvh - 140px); // 140px = navbar + page padding (same as .success-page__content)
+    padding: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+
+    // Cap on large screens so the card does not become a very tall strip
+    @media (min-width: 768px) {
+      min-height: 640px;
+    }
+
+    // Text sits on the dark gradient now: light colors
+    .qcm-card__title,
+    .qcm-card__hint {
+      color: #fff;
+    }
+
+    .qcm-card__counter {
+      color: #a9eeea; // same light teal as the home code lines
+    }
+
+    // Answers stay at the top, VALIDATE is pushed to the bottom of the card
+    .qcm-card__form {
+      flex: 1;
+      justify-content: space-between;
+    }
   }
 }
 
 .qcm-answer {
   position: relative;
-  display: block;
+  display: flex; // lets __body fill the whole grid row
   margin: 0;
   cursor: pointer;
 
@@ -102,13 +140,16 @@ $quiz-border: #e0e6e2;
     pointer-events: none;
   }
 
+  // Transparent: the page gradient shows through, a light border keeps the shape
   &__body {
+    flex: 1;
     display: flex;
     align-items: center;
     gap: clamp(8px, 3vw, 14px);
+    min-height: 64px; // same minimum height for every answer, even the shortest
     padding: clamp(10px, 3.4vw, 14px) clamp(10px, 4vw, 16px);
-    background: #fff;
-    border: 1.5px solid $quiz-border;
+    background: transparent;
+    border: 1.5px solid rgba(255, 255, 255, 0.45);
   }
 
   &__marker {
@@ -118,17 +159,19 @@ $quiz-border: #e0e6e2;
     flex-shrink: 0;
     width: 28px;
     height: 28px;
-    background: #f2f4f2;
-    color: #65716e;
+    background: rgba(255, 255, 255, 0.18);
+    color: #fff;
     font-family: "Turret Road", sans-serif;
     font-size: 12px;
   }
 
+  // White + bold (700) so the text stays readable on the gradient
   &__text {
     flex: 1;
     min-width: 0;
-    color: #182225;
+    color: #fff;
     font-size: clamp(13px, 4vw, 15px);
+    font-weight: 700;
     line-height: 1.4;
     overflow-wrap: anywhere;
 
@@ -146,15 +189,15 @@ $quiz-border: #e0e6e2;
     flex-shrink: 0;
     width: 18px;
     height: 18px;
-    border: 1.5px solid #9aa5a1;
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
     border-radius: 50%;
   }
 }
 
-// Selected state (Figma: lavender border and background, filled radio)
+// Selected state: translucent purple, white text, filled radio
 .qcm-answer__input:checked + .qcm-answer__body {
-  background: $quiz-purple-light;
-  border-color: $quiz-purple;
+  background: rgba(153, 102, 239, 0.3);
+  border-color: #c9a8ff;
 }
 
 .qcm-answer__input:checked + .qcm-answer__body .qcm-answer__marker {
@@ -162,17 +205,13 @@ $quiz-border: #e0e6e2;
   color: #fff;
 }
 
-.qcm-answer__input:checked + .qcm-answer__body .qcm-answer__text {
-  color: $quiz-purple;
-}
-
 .qcm-answer__input:checked + .qcm-answer__body .qcm-answer__radio {
-  border-color: $quiz-purple;
-  background: radial-gradient(circle, $quiz-purple 0 40%, transparent 45%);
+  border-color: #fff;
+  background: radial-gradient(circle, #fff 0 40%, transparent 45%);
 }
 
 .qcm-answer__input:focus-visible + .qcm-answer__body {
-  outline: 2px solid $quiz-purple;
+  outline: 2px solid #fff;
   outline-offset: 2px;
 }
 
@@ -260,42 +299,34 @@ $quiz-border: #e0e6e2;
   }
 }
 
-// Feedback on the validated answer (green = correct, red = wrong)
+// Feedback on the validated answer. Light green / red on the dark gradient;
+// the "Correct!" / "Wrong answer." hint also says it in words (not color alone).
 .qcm-answer--correct .qcm-answer__input:checked + .qcm-answer__body {
-  background: #e6f4ec;
-  border-color: #1d5c3a;
+  background: rgba(126, 226, 168, 0.18);
+  border-color: #7ee2a8;
 
   .qcm-answer__marker {
-    background: #1d5c3a;
-    color: #fff;
-  }
-
-  .qcm-answer__text {
-    color: #1d5c3a;
+    background: #7ee2a8;
+    color: #0f3d26;
   }
 
   .qcm-answer__radio {
-    border-color: #1d5c3a;
-    background: radial-gradient(circle, #1d5c3a 0 40%, transparent 45%);
+    border-color: #7ee2a8;
+    background: radial-gradient(circle, #7ee2a8 0 40%, transparent 45%);
   }
 }
 
 .qcm-answer--wrong .qcm-answer__input:checked + .qcm-answer__body {
-  background: #fde8e6;
-  border-color: #8b1e1e;
+  background: rgba(255, 138, 128, 0.18);
+  border-color: #ff8a80;
 
   .qcm-answer__marker {
-    background: #8b1e1e;
-    color: #fff;
-  }
-
-  .qcm-answer__text {
-    color: #8b1e1e;
+    background: #ff8a80;
+    color: #4a0f0f;
   }
 
   .qcm-answer__radio {
-    border-color: #8b1e1e;
-    background: radial-gradient(circle, #8b1e1e 0 40%, transparent 45%);
+    border-color: #ff8a80;
+    background: radial-gradient(circle, #ff8a80 0 40%, transparent 45%);
   }
 }
-
