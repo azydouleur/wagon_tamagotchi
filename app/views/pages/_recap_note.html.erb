@@ -1,0 +1,7 @@
+<%# One finished quiz, linking to its AI recap (quiz: ReviewList::Quiz) %>
+<%= link_to recap_challenge_path(quiz), class: "recaps__note" do %>
+  <span class="recaps__category"><%= quiz.category %></span>
+  <span class="recaps__meta">Level <%= quiz.level %> · <%= quiz.score %> / <%= Challenge::QUESTIONS_COUNT %></span>
+  <span class="recaps__date"><%= l(quiz.created_at.to_date, format: :long) %></span>
+  <span class="recaps__open">Read ▸</span>
+<% end %>
