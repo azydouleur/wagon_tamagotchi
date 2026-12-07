@@ -48,7 +48,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
         @user.update!(level: level, satisfaction: percent / 10.0)
         get root_url
 
-        assert_select "img.dashboard__pet-img[src*=?]", "tamagotchi_#{sprite}"
+        assert_select ".dashboard__pet-img img[src*=?]", "tamagotchi_#{sprite}"
       end
     end
   end
@@ -135,7 +135,7 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     get shop_url
 
     assert_response :success
-    assert_select "img.shop__pet-img[src*=?]", "tamagotchi_teen_full"
+    assert_select ".shop__pet-img img[src*=?]", "tamagotchi_teen_full"
     assert_select ".shop__item", ShopItem::ITEMS.size
   end
 end

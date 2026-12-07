@@ -61,8 +61,8 @@
   color: #ffc65a;
 
   .shop__icon {
-    width: 28px;
-    height: 24px;
+    width: 32px;
+    height: 20px;
   }
 }
 
@@ -73,4 +73,11 @@
   border: 2px solid #ffc65a;
   color: #ffc65a;
   cursor: pointer;
+}
+
+// Shop icons are images now (accessories/icons): keep their pixel look and
+// fit them in the box of the page (pages/_dashboard.scss sets the size).
+img.shop__icon {
+  object-fit: contain;
+  image-rendering: pixelated;
 }

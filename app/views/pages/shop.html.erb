@@ -9,9 +9,10 @@
 
   <div class="shop">
     <div class="shop__pet">
-      <%= image_tag tama_image("HAPPY", level: current_user.level),
-                    alt: current_user.tama_name.presence || "Your AI pet",
-                    class: "shop__pet-img" %>
+      <%= render "shared/tama_figure", user: current_user,
+                                        src: tama_image("HAPPY", level: current_user.level),
+                                        alt: current_user.tama_name.presence || "Your AI pet",
+                                        figure_class: "shop__pet-img" %>
       <div class="shop__slots">
         <% %w[head neck feet].each do |slot| %>
           <% worn = equipped_by_slot[slot] %>
