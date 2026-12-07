@@ -34,27 +34,42 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "satisfaction starts at 50 percent and loses one point per full ten minutes" do
+  test "satisfaction starts at 50 percent and loses one point per full eighteen minutes" do
     @user.update!(satisfaction: nil)
     sign_in @user
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
 
-    travel_to(@user.created_at + 9.minutes + 59.seconds, with_usec: true)
+    travel_to(@user.created_at + 18.minutes - 1.second, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
 
-    travel_to(@user.created_at + 10.minutes, with_usec: true)
+    travel_to(@user.created_at + 18.minutes, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="49"]'
 
-    travel_to(@user.created_at + 30.minutes, with_usec: true)
+    travel_to(@user.created_at + 54.minutes, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="47"]'
 
-    travel_to(@user.created_at + 9.hours, with_usec: true)
+    travel_to(@user.created_at + 16.hours, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="0"] .gauge__title', text: "SLEEPY"
+  end
+
+  test "a full satisfaction gauge reaches zero after exactly thirty hours" do
+    @user.update!(satisfaction: 10)
+    sign_in @user
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="100"]'
+
+    travel_to(@user.created_at + 30.hours - 1.second, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="1"]'
+
+    travel_to(@user.created_at + 30.hours, with_usec: true)
+    get root_url
+    assert_select '[aria-label="Satisfaction"][aria-valuenow="0"]'
   end
 
   test "dashboard offers to resume only when a challenge is unfinished" do
