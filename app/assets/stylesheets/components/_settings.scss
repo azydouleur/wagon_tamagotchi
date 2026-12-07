@@ -1,0 +1,87 @@
+// Settings page (Devise registrations#edit).
+// Same width as .app-navbar so the form lines up with the pet name on the left.
+
+.settings {
+  box-sizing: border-box;
+  max-width: 434px;          // same as .app-navbar (402px of content + 2 x 16px of padding)
+  margin: 0 auto;            // centers the page on desktop, like the navbar
+  padding: 76px 16px 32px;   // 76px = room for the floating navbar
+  color: #fff;
+  font-family: "Space Mono", monospace;
+
+  label {
+    margin-bottom: 6px;
+    font-size: 0.8rem;
+  }
+
+  abbr {
+    display: none;           // hides the required asterisk, like the auth pages
+  }
+
+  .form-control {
+    height: 44px;
+    border: 0;
+    border-radius: 0;
+    font-family: "Space Mono", monospace;
+    font-size: 0.85rem;
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(142, 95, 224, 0.5);
+    }
+  }
+
+  .form-text {
+    font-size: 0.75rem;
+    color: #d3d1c7;
+  }
+
+  // Look: components/_buttons.scss
+  .btn-pixel {
+    max-width: none;
+    margin-top: 8px;
+  }
+}
+
+.settings__title {
+  margin: 0 0 24px;
+  font-family: "Turret Road", sans-serif;
+  font-weight: 800;
+  font-size: 1.8rem;
+  letter-spacing: 0.06em;
+}
+
+.settings__danger {
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.settings__subtitle {
+  margin: 0 0 8px;
+  font-family: "Turret Road", sans-serif;
+  font-size: 1.1rem;
+}
+
+.settings__cancel {
+  padding: 10px 16px;
+  border: 2px solid #fd6b8b;
+  border-radius: 0;
+  background: transparent;
+  color: #fd6b8b;
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+
+  &:hover {
+    background: #fd6b8b;
+    color: #1b1a2c;
+  }
+}
+
+.settings__back {
+  display: inline-block;
+  margin-top: 24px;
+  color: #d3d1c7;
+  font-size: 0.8rem;
+
+  &:hover { color: #ffc65a; }
+}

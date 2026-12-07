@@ -1,0 +1,24 @@
+// Shared night sky: one gradient for every page that shows the navbar.
+// The layer is fixed behind the page; the pages themselves become transparent.
+// (Stars and code lines come from the home Stimulus controller, styled by .home__star etc. in pages/_home.scss)
+$sky-gradient: linear-gradient(180deg, #4b6a8f 0%, #2b3550 50%, #1b1a2c 100%); // same as .home
+
+body {
+  background-color: #1b1a2c; // fallback behind the layer (overscroll)
+}
+
+.app-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1; // behind the pages, the navbar and the cards
+  background: $sky-gradient;
+  pointer-events: none;
+}
+
+// These pages had their own backgrounds (some slightly different): the shared layer replaces them.
+// "body .x" is more specific than ".x", so no other file needs to change.
+body .quiz-page,   // question, success, explanation, chat
+body .subpage,     // recaps, shop, rename
+body .dashboard {
+  background: transparent;
+}

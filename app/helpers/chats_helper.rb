@@ -27,14 +27,38 @@ module ChatsHelper
     chat ? chat.messages.chronological : Message.none
   end
 
-  # Static opening line from the Tama: displayed only, never stored,
-  # so opening the page costs no AI call and creates no chat.
-  # The score is computed by Ruby (Challenge#score), never by the AI.
-  def chat_greeting(challenge)
-    if challenge.score == Challenge::QUESTIONS_COUNT
-      "Perfect score! Want to dig deeper into a concept, or are you ready to move on?"
-    else
-      "We're going to go over the concepts you haven't mastered yet. Which one would you like to start with?"
+  # A question the player got wrong, for the opening message of the chat
+  Mistake = Struct.new(:number, :question, :given_answer, keyword_init: true)
+
+  # The player's wrong answers, in quiz order (number = position in the quiz).
+  # Computed by Ruby from the answers (Answer#correct?), never by the AI.
+  # One query: questions with their answers and the player's choice.
+  def chat_mistakes(challenge)
+    challenge.questions.order(:id).includes(answers: :user_answer).each_with_index.filter_map do |question, index|
+      chosen = question.answers.find { |answer| answer.user_answer.present? }
+      next if chosen.nil? || chosen.correct?
+
+      Mistake.new(number: index + 1, question: question.content, given_answer: chosen.content)
     end
+  end
+
+  # Text sent by a quick reply button: the AI gets the question and the answer given.
+  def mistake_quick_reply(mistake)
+    %(Can you help me understand question #{mistake.number}? "#{mistake.question}" I answered "#{mistake.given_answer}".)
+  end
+
+  # Quick replies to go further: after a perfect score, or once every
+  # missed question has been asked
+  FOLLOW_UP_QUICK_REPLIES = [
+    "Give me a harder example on this topic",
+    "What should I learn next?"
+  ].freeze
+
+  # Texts the player already sent in this chat (one query). A quick reply is
+  # "asked" when its exact text is among them: the text always comes from
+  # mistake_quick_reply, so the comparison is reliable.
+  def sent_contents(challenge)
+    chat = challenge.chat
+    chat ? chat.messages.where(role: Message::USER_ROLE).pluck(:content).to_set : Set.new
   end
 end
