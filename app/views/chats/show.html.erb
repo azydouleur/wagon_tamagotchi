@@ -4,7 +4,8 @@
 <div class="quiz-page explanation-page chat-page">
   <section class="chat-page__panel">
     <%# The Tama peeks out from behind the results %>
-    <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg", alt: "", class: "chat-page__tama" %>
+    <%= image_tag tama_image("GOOD", level: current_user.level), alt: "",
+                  class: "chat-page__tama chat-page__tama--#{tama_form(current_user.level)}" %>
 
     <%= render "challenges/recap_list", rows: quiz_results(@challenge), score: @challenge.score %>
 

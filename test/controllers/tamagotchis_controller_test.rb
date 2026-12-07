@@ -7,9 +7,11 @@ class TamagotchisControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "shows the rename page" do
+    @user.update!(level: 3)
     get edit_tamagotchi_url
 
     assert_response :success
+    assert_select "img.rename__pet[src*=?]", "tamagotchi_adult_full"
     assert_select "input[name=?][value=?]", "user[tama_name]", "Tama"
   end
 

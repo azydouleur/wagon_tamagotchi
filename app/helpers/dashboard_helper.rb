@@ -13,20 +13,8 @@ module DashboardHelper
     "HAPPY" => "Yay! Best day ever!"
   }.freeze
 
-  # Which picture of the pet fits its mood
-  TAMA_IMAGES = {
-    "SLEEPY" => "tamagotchi/tamagotchi_baby_blink.svg",
-    "HUNGRY" => "tamagotchi/tamagotchi_baby_hungry.svg",
-    "GOOD" => "tamagotchi/tamagotchi_baby_normal.svg",
-    "HAPPY" => "tamagotchi/tamagotchi_baby_happy.svg"
-  }.freeze
-
   def tama_speech(feeling)
     TAMA_SPEECH.fetch(feeling, TAMA_SPEECH["GOOD"])
-  end
-
-  def tama_image(feeling)
-    TAMA_IMAGES.fetch(feeling, TAMA_IMAGES["GOOD"])
   end
 
   # Short date for the recap notes: "today", "yesterday" or "3 Dec"

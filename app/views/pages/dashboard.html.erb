@@ -28,7 +28,7 @@
     <p class="dashboard__speech"><%= tama_speech(feeling) %></p>
     <button type="button" class="dashboard__pet-button" aria-label="Pet <%= tama_name_for(current_user) %>"
             data-sound="tama-pet">
-      <%= image_tag tama_image(feeling), alt: "", class: "dashboard__pet-img" %>
+      <%= image_tag tama_image(feeling, level: current_user.level), alt: "", class: "dashboard__pet-img" %>
     </button>
   </div>
 

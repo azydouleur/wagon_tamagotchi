@@ -12,12 +12,8 @@ module SuccessHelper
   end
 
   # Happy Tama when at least half of the answers are right.
-  def success_tama_image(score)
-    if score >= 3
-      "tamagotchi/tamagotchi_baby_happy.svg"
-    else
-      "tamagotchi/tamagotchi_baby_normal.svg"
-    end
+  def success_tama_image(score, level: nil)
+    tama_image(score >= 3 ? "HAPPY" : "GOOD", level: level)
   end
 
   # One [question, correct] pair per question, in quiz order.

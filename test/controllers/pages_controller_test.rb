@@ -34,6 +34,25 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the dashboard combines the player's level and mood in the pet sprite" do
+    sign_in @user
+    sprites = {
+      nil => { 50 => "baby_normal" },
+      1 => { 0 => "baby_blink", 30 => "baby_hungry", 50 => "baby_normal", 100 => "baby_happy" },
+      2 => { 0 => "teen_starving", 30 => "teen_hungry", 50 => "teen_normal", 100 => "teen_full" },
+      3 => { 0 => "adult_starving", 30 => "adult_hungry", 50 => "adult_normal", 100 => "adult_full" }
+    }
+
+    sprites.each do |level, moods|
+      moods.each do |percent, sprite|
+        @user.update!(level: level, satisfaction: percent / 10.0)
+        get root_url
+
+        assert_select "img.dashboard__pet-img[src*=?]", "tamagotchi_#{sprite}"
+      end
+    end
+  end
+
   test "satisfaction starts at 50 percent and loses one point per full eighteen minutes" do
     @user.update!(satisfaction: nil)
     sign_in @user
@@ -111,10 +130,12 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "the shop shows every item" do
+    @user.update!(level: 2)
     sign_in @user
     get shop_url
 
     assert_response :success
+    assert_select "img.shop__pet-img[src*=?]", "tamagotchi_teen_full"
     assert_select ".shop__item", ShopItem::ITEMS.size
   end
 end
