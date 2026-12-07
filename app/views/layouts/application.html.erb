@@ -24,6 +24,16 @@
   </head>
 
   <body class="<%= yield :body_class %>">
+    <%# Shared night sky behind every page: gradient + the home page's Stimulus controller
+        (twinkling stars and typed code lines). Not on pages that hide the navbar
+        (home, log in, sign up): they have their own scenery.
+        data-turbo-permanent keeps the layer alive across Turbo visits and morph refreshes. %>
+    <% unless content_for?(:hide_navbar) %>
+      <div id="app-background" class="app-background" data-controller="home" data-turbo-permanent aria-hidden="true">
+        <div class="home__stars" data-home-target="stars"></div>
+        <div class="home__code" data-home-target="code"></div>
+      </div>
+    <% end %>
     <%= render "shared/navbar" unless content_for?(:hide_navbar) %>
     <%= render "shared/flashes" %>
     <%= yield %>
