@@ -45,6 +45,15 @@ class SuccessPageTest < ActionDispatch::IntegrationTest
     assert_select "img.success-page__tama[src*=?]", "tamagotchi_baby_normal"
   end
 
+  test "results use the player's current form even for a level one quiz" do
+    @user.update!(level: 2)
+    answer_all_questions(@challenge, @user, correct: 4)
+
+    get challenge_path(@challenge)
+
+    assert_select "img.success-page__tama[src*=?]", "tamagotchi_teen_full"
+  end
+
   test "SKIP TO RECAP leads to the explanations, CHAT WITH ME to the chat page" do
     answer_all_questions(@challenge, @user)
 

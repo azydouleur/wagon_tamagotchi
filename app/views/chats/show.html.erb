@@ -1,16 +1,13 @@
-<%# Chat page (Figma "chat page"). Reuses the card, background and buttons
-    of the explanation page (pages/_challenges.scss, Developer 1). %>
+<%# Chat page (Figma "chat page"): quiz results above the conversation, no card. %>
 <% content_for :body_class, "quiz-layout" %>
 
 <div class="quiz-page explanation-page chat-page">
-  <%# The Tama peeks out from behind the card %>
-  <%= image_tag "tamagotchi/tamagotchi_baby_normal.svg", alt: "", class: "chat-page__tama" %>
+  <section class="chat-page__panel">
+    <%# The Tama peeks out from behind the results %>
+    <%= image_tag tama_image("GOOD", level: current_user.level), alt: "",
+                  class: "chat-page__tama chat-page__tama--#{tama_form(current_user.level)}" %>
 
-  <section class="qcm-card chat-page__card">
-    <div class="qcm-card__progress">
-      <span class="qcm-card__theme"><%= @challenge.category %></span>
-      <span class="qcm-card__counter">Score <%= @challenge.score %> / <%= Challenge::QUESTIONS_COUNT %></span>
-    </div>
+    <%= render "challenges/recap_list", rows: quiz_results(@challenge), score: @challenge.score %>
 
     <h1 class="qcm-card__title">Chat</h1>
 

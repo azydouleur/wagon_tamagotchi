@@ -4,20 +4,13 @@
 <%= tag.section class: "success-page__content",
                 data: (flash[:quiz_completed_id] == challenge.id ?
                   { audio_cue: "quiz-complete", audio_cue_id: "quiz-#{challenge.id}" } : {}) do %>
-  <ol class="results-strip success-recap" aria-label="Your results: <%= score %> out of <%= results.size %>">
-    <% questions.zip(results).each_with_index do |(question, correct), index| %>
-      <li class="results-chip success-recap__item <%= correct ? "results-chip--correct" : "results-chip--wrong" %>">
-        <span class="success-recap__number"><%= index + 1 %></span>
-        <span class="success-recap__question"><%= question.content %></span>
-        <span class="success-recap__verdict"><%= correct ? "✓ Correct" : "✕ Wrong" %></span>
-      </li>
-    <% end %>
-  </ol>
+
+<%= render "challenges/recap_list", rows: questions.zip(results), score: score %>
 
   <h1 class="success-page__title"><%= success_title(score) %></h1>
   <p class="success-page__coins">+<%= CoinWallet.coins_for_score(score) %> COINS</p>
 
-  <%= image_tag success_tama_image(score),
+  <%= image_tag success_tama_image(score, level: current_user.level),
                 alt: "#{tama_name_for(challenge.user)} after the quiz",
                 class: "success-page__tama" %>
 

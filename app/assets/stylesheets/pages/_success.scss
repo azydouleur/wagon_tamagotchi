@@ -16,7 +16,7 @@
 }
 
 // Recap of the quiz: one row per question, with its result (green / red rows on the page background).
-.success-page .success-recap {
+.quiz-page .success-recap {
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -26,7 +26,7 @@
   list-style: none;
 }
 
-.success-page .success-recap__item {
+.quiz-page .success-recap__item {
   display: flex;
   align-items: flex-start;
   gap: 8px;

@@ -1,13 +1,16 @@
 <%# id="chat_form": replaced by an empty form after each send (messages/create.turbo_stream) %>
-<%= form_with url: challenge_chat_messages_path(challenge), scope: :message, id: "chat_form", class: "chat-form" do |f| %>
+<%= form_with url: challenge_chat_messages_path(challenge), scope: :message, id: "chat_form", class: "chat-form",
+      data: { controller: "chat-form" } do |f| %>
   <%= f.label :content, "Your question", class: "visually-hidden" %>
   <%= f.text_area :content,
         class: "chat-form__input",
         placeholder: "What would you like to know?",
         rows: 2,
         required: true,
-        maxlength: Message::MAX_USER_CONTENT_LENGTH %>
-  <%= f.button type: "submit", class: "chat-form__send", aria: { label: "Send" }, data: { sound: "ui-confirm" } do %>
+        maxlength: Message::MAX_USER_CONTENT_LENGTH,
+        data: { action: "keydown.enter->chat-form#submit" } %>
+  <%= f.button type: "submit", class: "chat-form__send", aria: { label: "Send" },
+        data: { sound: "ui-confirm", chat_form_target: "send" } do %>
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   <% end %>
 <% end %>

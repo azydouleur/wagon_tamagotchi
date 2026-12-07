@@ -1,7 +1,8 @@
 class TamagotchiSatisfaction
   STARTING_SCORE = 5
   MAX_SCORE = 10
-  INACTIVITY_INTERVAL = 10.minutes.to_i
+  # One percentage point per interval takes 30 hours to empty a full gauge.
+  INACTIVITY_INTERVAL = 18.minutes.to_i
   INACTIVITY_PENALTY = BigDecimal("0.1")
 
   def initialize(user)

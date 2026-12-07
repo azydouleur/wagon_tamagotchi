@@ -9,7 +9,7 @@
 
   <div class="shop">
     <div class="shop__pet">
-      <%= image_tag "tamagotchi/tamagotchi_baby_happy.svg",
+      <%= image_tag tama_image("HAPPY", level: current_user.level),
                     alt: current_user.tama_name.presence || "Your AI pet",
                     class: "shop__pet-img" %>
       <div class="shop__slots">

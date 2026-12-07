@@ -1,0 +1,10 @@
+<%# One row per question with its result. rows: [[question, correct], ...] in quiz order %>
+<ol class="results-strip success-recap" aria-label="Your results: <%= score %> out of <%= rows.size %>">
+  <% rows.each_with_index do |(question, correct), index| %>
+    <li class="results-chip success-recap__item <%= correct ? "results-chip--correct" : "results-chip--wrong" %>">
+      <span class="success-recap__number"><%= index + 1 %></span>
+      <span class="success-recap__question"><%= question.content %></span>
+      <span class="success-recap__verdict"><%= correct ? "✓ Correct" : "✕ Wrong" %></span>
+    </li>
+  <% end %>
+</ol>

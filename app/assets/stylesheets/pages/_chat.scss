@@ -113,6 +113,7 @@ $chat-user-border: #c9649c;
   padding: 10px 14px;
   border: 1px solid $chat-border;
   border-radius: 20px;
+  background: #fff;
 }
 
 .chat-form__input {
@@ -148,14 +149,37 @@ $chat-user-border: #c9649c;
   }
 }
 
-// Chat page (chats/show): the Tama peeks out from behind the card.
-.chat-page__tama {
-  width: 150px;
-  margin-bottom: -70px; // hides the bottom of the Tama behind the card
-  image-rendering: pixelated;
+// Chat page (chats/show): no card. The Tama peeks out from behind the results.
+.chat-page {
+  justify-content: flex-start; // stay at the top, like the success page
+  gap: 16px;
+  padding-bottom: 20px;
 }
 
-.chat-page__card {
-  position: relative;
-  z-index: 1; // above the Tama
+.chat-page__panel {
+  flex: 1; // takes all the free height of the page
+  width: 100%;
+  max-width: 346px; // same width as the success page
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Space Mono", monospace;
+
+  .qcm-card__title {
+    margin-top: auto; // pushes the title and the chat to the bottom
+    color: #fff;      // readable on the dark background
+  }
+}
+
+.chat-page__tama {
+  align-self: center;
+  width: 150px;
+  margin-top: -72px;           // the empty top of the image goes under the navbar
+  margin-bottom: -66px;        // the results start just below its eyes
+  clip-path: inset(0 0 33% 0); // cuts the lower part, so it never shows between rows
+  image-rendering: pixelated;
+
+  // The taller forms leave less empty space above their heads.
+  &--teen { margin-top: -35px; }
+  &--adult { margin-top: -28px; }
 }

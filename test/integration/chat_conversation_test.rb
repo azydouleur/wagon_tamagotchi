@@ -14,7 +14,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     get challenge_chat_path(@challenge)
 
     assert_response :success
-    assert_select ".qcm-card .chat-conversation", 1
+    assert_select ".chat-page__panel .chat-conversation", 1
     assert_select ".chat-bubble--assistant", text: /concepts you haven't mastered yet/
     assert_select "form.chat-form[action=?]", challenge_chat_messages_path(@challenge)
     assert_select "textarea[name=?][maxlength=?]", "message[content]", Message::MAX_USER_CONTENT_LENGTH.to_s
@@ -112,6 +112,16 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     get challenge_chat_path(@challenge)
 
     assert_no_match(/<script>alert/, response.body)
+  end
+
+  test "sends the message with the Enter key" do
+    answer_all_questions(@challenge, @user)
+
+    get challenge_chat_path(@challenge)
+
+    assert_select "form.chat-form[data-controller=?]", "chat-form"
+    assert_select "textarea[data-action=?]", "keydown.enter->chat-form#submit"
+    assert_select "button[data-chat-form-target=?]", "send"
   end
 
   private

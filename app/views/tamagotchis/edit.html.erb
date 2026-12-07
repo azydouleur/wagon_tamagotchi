@@ -8,7 +8,7 @@
   </header>
 
   <div class="rename">
-    <%= image_tag "tamagotchi/tamagotchi_baby_happy.svg", alt: "", class: "rename__pet" %>
+    <%= image_tag tama_image("HAPPY", level: current_user.level), alt: "", class: "rename__pet" %>
 
     <%= form_with model: current_user, url: tamagotchi_path, method: :patch, class: "rename__form" do |f| %>
       <%= f.label :tama_name, "New name for your Tamagotchi" %>
