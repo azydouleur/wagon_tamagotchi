@@ -45,7 +45,7 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
     end
     assert_equal 5, @user.reload.satisfaction
 
-    first_completion_at = @user.created_at + 100.minutes
+    first_completion_at = @user.created_at + 3.hours
     travel_to(first_completion_at, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="40"] .gauge__title', text: "HUNGRY"
@@ -62,11 +62,11 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
       post challenge_user_answers_url(@challenge), params: last_answer_params
     end
 
-    travel_to(first_completion_at + 9.minutes + 59.seconds, with_usec: true)
+    travel_to(first_completion_at + 18.minutes - 1.second, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="50"]'
 
-    second_completion_at = first_completion_at + 10.minutes
+    second_completion_at = first_completion_at + 18.minutes
     travel_to(second_completion_at, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="49"]'
@@ -79,7 +79,7 @@ class UserAnswersControllerTest < ActionDispatch::IntegrationTest
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="59"]'
 
-    travel_to(second_completion_at + 9.minutes, with_usec: true)
+    travel_to(second_completion_at + 17.minutes, with_usec: true)
     get root_url
     assert_select '[aria-label="Satisfaction"][aria-valuenow="59"]'
   end
