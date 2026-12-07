@@ -1,0 +1,39 @@
+<%# Opening message of the Tama, built by Ruby from the quiz results (ChatsHelper#chat_mistakes).
+    Displayed only, never stored: opening the page costs no AI call and creates no chat.
+    Quick replies are small forms posting to MessagesController#create, like the chat form. %>
+<% mistakes = chat_mistakes(challenge) %>
+<div class="chat-bubble chat-bubble--assistant chat-intro">
+  <% if mistakes.any? %>
+    <p>You missed <%= pluralize(mistakes.size, "question") %>:</p>
+    <ul class="chat-intro__mistakes">
+      <% mistakes.each do |mistake| %>
+        <li>
+          <strong>Q<%= mistake.number %>.</strong> <%= mistake.question %>
+          <span class="chat-intro__given">You answered: <code><%= mistake.given_answer %></code></span>
+        </li>
+      <% end %>
+    </ul>
+    <p>Which one would you like to explore together?</p>
+  <% else %>
+    <p>Perfect score, <%= challenge.score %>/<%= Challenge::QUESTIONS_COUNT %>! Want to go further on <%= challenge.category %>?</p>
+  <% end %>
+</div>
+
+<div class="chat-quick-replies" aria-label="Quick replies">
+  <% if mistakes.any? %>
+    <% mistakes.each do |mistake| %>
+      <%= button_to "Q#{mistake.number}", challenge_chat_messages_path(challenge),
+                    params: { message: { content: mistake_quick_reply(mistake) } },
+                    class: "chat-quick-reply", form_class: "chat-quick-reply-form",
+                    title: "Explain question #{mistake.number}",
+                    data: { sound: "ui-confirm" } %>
+    <% end %>
+  <% else %>
+    <% ChatsHelper::PERFECT_SCORE_QUICK_REPLIES.each do |reply| %>
+      <%= button_to reply, challenge_chat_messages_path(challenge),
+                    params: { message: { content: reply } },
+                    class: "chat-quick-reply", form_class: "chat-quick-reply-form",
+                    data: { sound: "ui-confirm" } %>
+    <% end %>
+  <% end %>
+</div>

@@ -166,9 +166,25 @@ $chat-user-border: #c9649c;
   font-family: "Space Mono", monospace;
 
   .qcm-card__title {
-    margin-top: auto; // pushes the title and the chat to the bottom
-    color: #fff;      // readable on the dark background
+    margin: 0;
+    color: #fff; // readable on the dark background
   }
+
+  // No results above anymore: the conversation takes the free height
+  .chat-conversation {
+    flex: 1;
+  }
+
+  .chat-conversation__messages {
+    max-height: 62vh;
+  }
+}
+
+// "Ruby · 2/5" under the title
+.chat-page__subtitle {
+  margin: -12px 0 0;
+  color: #cdb6f5;
+  font-size: 0.85rem;
 }
 
 .chat-page__tama {
@@ -182,4 +198,51 @@ $chat-user-border: #c9649c;
   // The taller forms leave less empty space above their heads.
   &--teen { margin-top: -35px; }
   &--adult { margin-top: -28px; }
+}
+
+// Opening message of the Tama (chats/_intro): the questions the player missed.
+// Two classes: beats the Markdown list style of .chat-bubble ul
+.chat-intro .chat-intro__mistakes {
+  margin: 0 0 0.5rem;
+  padding-left: 0;
+  list-style: none;
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+}
+
+.chat-intro__given {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.85em;
+  color: #6b6b7b;
+}
+
+// Quick replies under the opening message: one tap sends a ready-made question
+.chat-quick-replies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chat-quick-reply-form {
+  margin: 0;
+}
+
+.chat-quick-reply {
+  padding: 6px 12px;
+  border: 2px solid #9966ef;
+  border-radius: 16px;
+  background: #fff;
+  color: #6b45b0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: #9966ef;
+    color: #fff;
+  }
 }

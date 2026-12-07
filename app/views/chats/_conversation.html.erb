@@ -1,14 +1,12 @@
-<%# Conversation with the Tama, rendered inside the results card (challenges/_results).
-    Only displayed once the challenge is completed (challenges#show handles that). %>
+<%# Conversation with the Tama (chats/show). Only displayed for a completed challenge
+    (CompletedChallengeAccess). %>
 <div id="chat" class="chat-conversation">
   <%# Subscribes the page to this challenge's chat stream (signed name). %>
   <%= turbo_stream_from challenge, :chat %>
 
   <div id="messages" class="chat-conversation__messages" aria-live="polite"
        data-controller="chat-scroll">
-    <div class="chat-bubble chat-bubble--assistant">
-      <p><%= chat_greeting(challenge) %></p>
-    </div>
+    <%= render "chats/intro", challenge: challenge %>
     <%= render partial: "messages/message", collection: chat_messages_for(challenge), as: :message %>
   </div>
 
