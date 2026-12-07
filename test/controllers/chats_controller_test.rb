@@ -23,7 +23,7 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".success-recap__item", 0
     assert_select ".chat-page__subtitle", "Ruby · 2/5"
     assert_select ".chat-conversation", 1
-    assert_select "img.chat-page__tama--adult[src*=?]", "tamagotchi_adult_normal"
+    assert_select "img.chat-page__tama", 0
   end
 
   test "the NEXT button leads to the explanations" do

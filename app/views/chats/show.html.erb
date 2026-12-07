@@ -4,17 +4,15 @@
 
 <div class="quiz-page explanation-page chat-page">
   <section class="chat-page__panel">
-    <%# The Tama peeks out above the title %>
-    <%= image_tag tama_image("GOOD", level: current_user.level), alt: "",
-                  class: "chat-page__tama chat-page__tama--#{tama_form(current_user.level)}" %>
-
-    <h1 class="qcm-card__title">Chat</h1>
-    <p class="chat-page__subtitle"><%= @challenge.category %> · <%= @challenge.score %>/<%= Challenge::QUESTIONS_COUNT %></p>
+    <%# Title on the left, NEXT on the right %>
+    <header class="chat-page__header">
+      <div class="chat-page__heading">
+        <h1 class="qcm-card__title">Chat</h1>
+        <p class="chat-page__subtitle"><%= @challenge.category %> · <%= @challenge.score %>/<%= Challenge::QUESTIONS_COUNT %></p>
+      </div>
+      <%= link_to "NEXT", recap_challenge_path(@challenge), class: "btn-pixel btn-pixel--compact chat-page__next" %>
+    </header>
 
     <%= render "chats/conversation", challenge: @challenge %>
   </section>
-
-  <div class="explanation-page__actions">
-    <%= link_to "NEXT", recap_challenge_path(@challenge), class: "btn-pixel" %>
-  </div>
 </div>

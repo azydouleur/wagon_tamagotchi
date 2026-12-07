@@ -1,6 +1,6 @@
 <%# Opening message of the Tama, built by Ruby from the quiz results (ChatsHelper#chat_mistakes).
     Displayed only, never stored: opening the page costs no AI call and creates no chat.
-    The quick reply buttons are in the composer, under the messages (chats/_quick_replies). %>
+    The quick reply buttons are right under this message (chats/_quick_replies). %>
 <% mistakes = chat_mistakes(challenge) %>
 <div class="chat-bubble chat-bubble--assistant chat-intro">
   <% if mistakes.any? %>
