@@ -5,7 +5,6 @@
     the overlays are inside the figure, so they move with the Tama.
 
     <%= render "shared/tama_figure", user: current_user, src: tama_image(...), figure_class: "shop__pet-img" %>
-%>
 <% stage = tama_form(user.level) %>
 <%= tag.div class: [ "tama-figure", local_assigns[:figure_class] ] do %>
   <%= image_tag src, alt: local_assigns.fetch(:alt, ""), class: "tama-figure__img" %>

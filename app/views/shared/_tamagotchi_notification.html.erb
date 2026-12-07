@@ -1,0 +1,33 @@
+<%# data-turbo-permanent keeps the banner open while the player changes page:
+    the server sends each message only once. %>
+<div
+  id="tamagotchi-notifications"
+  data-turbo-permanent
+  data-controller="tamagotchi-notifications"
+  data-tamagotchi-notifications-url-value="<%= tamagotchi_status_path %>">
+
+  <div
+    class="alert alert-warning alert-dismissible
+           shadow position-fixed top-0 start-50
+           translate-middle-x mt-3 w-75 d-none"
+    style="z-index: 1080; max-width: 24rem; bottom: auto; right: auto;"
+    role="alert"
+    data-tamagotchi-notifications-target="alert">
+
+    <strong
+      data-tamagotchi-notifications-target="message">
+    </strong>
+
+    <p class="mb-0 mt-1">
+      Complete a quiz to make your Tamagotchi feel better.
+    </p>
+
+    <button
+      type="button"
+      class="btn-close"
+      aria-label="Close"
+      data-action="tamagotchi-notifications#dismiss">
+    </button>
+
+  </div>
+</div>
