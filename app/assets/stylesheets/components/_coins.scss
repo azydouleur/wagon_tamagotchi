@@ -32,9 +32,52 @@
   }
 }
 
-// Shop: the player has enough coins (buying itself opens soon)
-.shop__buy--affordable:disabled {
+// Shop: BUY button (button_to wraps it in a form that takes the full width)
+.shop__buy-form {
+  width: 100%;
+}
+
+.shop__buy--affordable {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    filter: brightness(1.08);
+  }
+}
+
+// Shop: item worn by the Tamagotchi
+.shop__buy.shop__buy--equipped {
   background: #ffc65a;
-  border-bottom-color: #e09a2a;
+  border: 2px solid #ffc65a;
   color: #1b1a2c;
+  cursor: pointer;
+}
+
+// Shop: slot of the Tamagotchi with an item on it
+.shop__slot.shop__slot--filled {
+  border-style: solid;
+  border-color: #ffc65a;
+  color: #ffc65a;
+
+  .shop__icon {
+    width: 32px;
+    height: 20px;
+  }
+}
+
+// Shop: item already bought (EQUIP button).
+// Two classes: pages/_dashboard.scss (loaded after this file) also styles .shop__buy
+.shop__buy.shop__buy--owned {
+  background: transparent;
+  border: 2px solid #ffc65a;
+  color: #ffc65a;
+  cursor: pointer;
+}
+
+// Shop icons are images now (accessories/icons): keep their pixel look and
+// fit them in the box of the page (pages/_dashboard.scss sets the size).
+img.shop__icon {
+  object-fit: contain;
+  image-rendering: pixelated;
 }

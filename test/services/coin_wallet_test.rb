@@ -48,4 +48,16 @@ class CoinWalletTest < ActiveSupport::TestCase
     assert_not wallet.can_afford?(bow)
     assert_equal 25, wallet.missing_for(bow)
   end
+
+  test "the price of bought items is taken from the balance" do
+    4.times { answer_all_questions(build_challenge(@user), @user, correct: 5) } # 60 coins
+    @user.purchases.create!(item_key: "bow") # 40
+
+    wallet = CoinWallet.new(@user)
+    assert_equal 60, wallet.earned
+    assert_equal 40, wallet.spent
+    assert_equal 20, wallet.balance
+    assert wallet.owns?(ShopItem.find("bow"))
+    assert_not wallet.owns?(ShopItem.find("cap"))
+  end
 end

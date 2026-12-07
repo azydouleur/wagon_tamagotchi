@@ -1,6 +1,7 @@
 class User < ApplicationRecord
   has_many :challenges, dependent: :destroy
   has_many :user_answers, dependent: :destroy
+  has_many :purchases, dependent: :destroy
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
