@@ -15,7 +15,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".chat-page__panel .chat-conversation", 1
-    assert_select ".chat-bubble--assistant", text: /concepts you haven't mastered yet/
+    assert_select ".chat-bubble--assistant.chat-intro", text: /You missed 3 questions/
     assert_select "form.chat-form[action=?]", challenge_chat_messages_path(@challenge)
     assert_select "textarea[name=?][maxlength=?]", "message[content]", Message::MAX_USER_CONTENT_LENGTH.to_s
   end
@@ -28,12 +28,73 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     assert_select "turbo-cable-stream-source[signed-stream-name]", 1
   end
 
-  test "greets differently after a perfect score" do
+  test "the opening message lists the missed questions with the answer given" do
+    answer_all_questions(@challenge, @user, correct: 3) # questions 4 and 5 are wrong
+
+    get challenge_chat_path(@challenge)
+
+    assert_select ".chat-intro__mistakes li", 2
+    assert_select ".chat-intro__mistakes li:first-child", text: /Q4\.\s+Question 4\?/
+    assert_select ".chat-intro__mistakes li:first-child .chat-intro__given", text: /You answered: Wrong/
+    assert_select ".chat-intro", text: /Which one would you like to explore together\?/
+  end
+
+  test "one quick reply per missed question sends a ready-made question" do
+    answer_all_questions(@challenge, @user, correct: 3)
+
+    get challenge_chat_path(@challenge)
+
+    # Above the input, outside the scrolling messages: always visible
+    assert_select "#messages .chat-quick-replies", 0
+    assert_select "#chat_composer .chat-quick-replies + form.chat-form", 1
+    assert_select ".chat-quick-replies form[action=?]", challenge_chat_messages_path(@challenge), 2
+    assert_select ".chat-quick-replies button.chat-quick-reply", text: "Q4"
+    assert_select ".chat-quick-replies input[name=?][value*=?]", "message[content]", "question 4? \"Question 4?\" I answered"
+  end
+
+  test "a question already asked is marked, the others stay plain" do
+    answer_all_questions(@challenge, @user, correct: 3) # Q4 and Q5 are wrong
+    Chat.find_or_create_for!(@challenge).messages.create!(
+      role: Message::USER_ROLE,
+      content: %(Can you help me understand question 4? "Question 4?" I answered "Wrong 0".)
+    )
+
+    get challenge_chat_path(@challenge)
+
+    assert_select "button.chat-quick-reply--asked", "Q4 ✓"
+    assert_select "button.chat-quick-reply:not(.chat-quick-reply--asked)", "Q5"
+  end
+
+  test "once every missed question was asked, the bar suggests going further" do
+    answer_all_questions(@challenge, @user, correct: 4) # only Q5 is wrong
+    Chat.find_or_create_for!(@challenge).messages.create!(
+      role: Message::USER_ROLE,
+      content: %(Can you help me understand question 5? "Question 5?" I answered "Wrong 0".)
+    )
+
+    get challenge_chat_path(@challenge)
+
+    assert_select "button.chat-quick-reply", ChatsHelper::FOLLOW_UP_QUICK_REPLIES.size
+    assert_select "button.chat-quick-reply", text: "What should I learn next?"
+  end
+
+  test "a quick reply goes through the normal chat flow" do
+    answer_all_questions(@challenge, @user, correct: 3)
+
+    assert_difference "Message.count", 2 do # question + Tama placeholder
+      post challenge_chat_messages_path(@challenge),
+           params: { message: { content: "Can you help me understand question 4?" } }, as: :turbo_stream
+    end
+  end
+
+  test "after a perfect score, congratulates and offers to go further" do
     answer_all_questions(@challenge, @user, correct: Challenge::QUESTIONS_COUNT)
 
     get challenge_chat_path(@challenge)
 
-    assert_select ".chat-bubble--assistant", text: /Perfect score!/
+    assert_select ".chat-intro", text: /Perfect score, 5\/5!/
+    assert_select ".chat-intro__mistakes", 0
+    assert_select ".chat-quick-replies button.chat-quick-reply", ChatsHelper::FOLLOW_UP_QUICK_REPLIES.size
   end
 
   test "does not create a chat when the results screen is only viewed" do

@@ -1,0 +1,8 @@
+<%# Bottom of the chat, outside the scrolling messages: quick replies + input.
+    Replaced after each send (messages/create.turbo_stream): the input is emptied
+    and the quick replies show the questions already asked.
+    The quick replies are not inside the form: a form can't contain other forms. %>
+<div id="chat_composer" class="chat-composer">
+  <%= render "chats/quick_replies", challenge: challenge %>
+  <%= render "messages/form", challenge: challenge %>
+</div>
