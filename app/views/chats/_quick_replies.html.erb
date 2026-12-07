@@ -1,13 +1,14 @@
-<%# Quick replies, always visible above the input (messages/_composer).
+<%# Quick replies, right under the Tama's opening message (chats/_conversation).
     Each button is a small form posting a ready-made question to MessagesController#create:
     streaming and protections are the same as the chat form.
     A question already sent shows "✓". Once every missed question was asked
-    (or after a perfect score), the bar suggests going further. %>
+    (or after a perfect score), the bar suggests going further.
+    The id lets messages/create.turbo_stream refresh the "✓" after each send. %>
 <% mistakes = chat_mistakes(challenge) %>
 <% sent = sent_contents(challenge) %>
 <% to_ask = mistakes.reject { |mistake| sent.include?(mistake_quick_reply(mistake)) } %>
 
-<div class="chat-quick-replies" aria-label="Quick replies">
+<div id="chat_quick_replies" class="chat-quick-replies" aria-label="Quick replies">
   <% if to_ask.any? %>
     <% mistakes.each do |mistake| %>
       <% asked = sent.include?(mistake_quick_reply(mistake)) %>

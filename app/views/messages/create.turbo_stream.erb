@@ -1,3 +1,5 @@
 <%# The new bubbles arrive through Action Cable (Message#broadcast_to_conversation).
-    The HTTP response only refreshes the composer: empty input, updated quick replies. %>
+    The HTTP response only refreshes two places: the composer (empty input)
+    and the quick replies under the opening message ("✓" on the question just asked). %>
 <%= turbo_stream.replace "chat_composer", partial: "messages/composer", locals: { challenge: @challenge } %>
+<%= turbo_stream.replace "chat_quick_replies", partial: "chats/quick_replies", locals: { challenge: @challenge } %>

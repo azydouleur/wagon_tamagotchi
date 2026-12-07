@@ -44,9 +44,9 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
 
     get challenge_chat_path(@challenge)
 
-    # Above the input, outside the scrolling messages: always visible
-    assert_select "#messages .chat-quick-replies", 0
-    assert_select "#chat_composer .chat-quick-replies + form.chat-form", 1
+    # Right under the Tama's opening message, inside the scrolling messages
+    assert_select "#messages .chat-intro + #chat_quick_replies", 1
+    assert_select "#chat_composer .chat-quick-replies", 0
     assert_select ".chat-quick-replies form[action=?]", challenge_chat_messages_path(@challenge), 2
     assert_select ".chat-quick-replies button.chat-quick-reply", text: "Q4"
     assert_select ".chat-quick-replies input[name=?][value*=?]", "message[content]", "question 4? \"Question 4?\" I answered"

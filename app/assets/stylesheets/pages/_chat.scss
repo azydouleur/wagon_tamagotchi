@@ -104,20 +104,21 @@ $chat-user-border: #c9649c;
   letter-spacing: 2px;
 }
 
-// Rounded input box with the round send button inside.
+// Rounded input box: the text on the left, the round send button inside, on the right.
 .chat-form {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  padding: 10px 14px;
+  flex-direction: row;
+  align-items: flex-end; // the button stays at the bottom when the text grows
+  gap: 8px;
+  padding: 10px 10px 10px 14px;
   border: 1px solid $chat-border;
   border-radius: 20px;
   background: #fff;
 }
 
 .chat-form__input {
-  width: 100%;
+  flex: 1 1 auto;
+  min-width: 0; // lets the textarea shrink instead of pushing the button out
   border: 0;
   resize: none;
   font-family: inherit; // textareas don't inherit the body font by default
@@ -133,31 +134,40 @@ $chat-user-border: #c9649c;
   }
 }
 
+// Purple like the quiz buttons (#9966ef), always
 .chat-form__send {
+  flex: 0 0 auto;
   width: 40px;
   height: 40px;
-  border: 1px solid #bdbdbd;
+  border: 1px solid #9966ef;
   border-radius: 50%;
-  background: $chat-border;
-  color: #9a9a9a;
+  background: #9966ef;
+  color: #fff;
 
   &:hover,
   &:focus-visible {
-    background: #9966ef; // purple of the quiz cards
-    border-color: #9966ef;
-    color: #fff;
+    background: #7345b4; // darker purple of the pixel buttons
+    border-color: #7345b4;
+  }
+
+  &:disabled {
+    opacity: 0.5; // while the message is being sent
   }
 }
 
-// Chat page (chats/show): no card. The Tama peeks out from behind the results.
+// Chat page (chats/show): no card. The page is exactly as tall as the screen:
+// the messages scroll in the middle, the input stays at the bottom.
 .chat-page {
-  justify-content: flex-start; // stay at the top, like the success page
+  justify-content: flex-start;
   gap: 16px;
+  height: 100vh;
+  height: 100dvh; // phones: ignores the browser bars
   padding-bottom: 20px;
 }
 
 .chat-page__panel {
-  flex: 1; // takes all the free height of the page
+  flex: 1;
+  min-height: 0; // required so the children can shrink and scroll
   width: 100%;
   max-width: 346px; // same width as the success page
   display: flex;
@@ -170,14 +180,40 @@ $chat-user-border: #c9649c;
     color: #fff; // readable on the dark background
   }
 
-  // No results above anymore: the conversation takes the free height
   .chat-conversation {
     flex: 1;
+    min-height: 0;
   }
 
+  // Takes all the free height: pushes the input to the bottom of the screen
   .chat-conversation__messages {
-    max-height: 62vh;
+    flex: 1 1 0;
+    min-height: 0;
+    max-height: none; // replaces the old 62vh limit
   }
+}
+
+// "Chat" on the left, NEXT on the right
+.chat-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+// NEXT: a small pixel button, not the full-width one
+.chat-page .chat-page__next {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0 0 6px;
+  padding: 8px 18px 14px;
+}
+
+// "Ruby · 2/5" under the title
+.chat-page__subtitle {
+  margin: 2px 0 0;
+  color: #cdb6f5;
+  font-size: 0.85rem;
 }
 
 // "Ruby · 2/5" under the title
@@ -185,19 +221,6 @@ $chat-user-border: #c9649c;
   margin: -12px 0 0;
   color: #cdb6f5;
   font-size: 0.85rem;
-}
-
-.chat-page__tama {
-  align-self: center;
-  width: 150px;
-  margin-top: -72px;           // the empty top of the image goes under the navbar
-  margin-bottom: -66px;        // the results start just below its eyes
-  clip-path: inset(0 0 33% 0); // cuts the lower part, so it never shows between rows
-  image-rendering: pixelated;
-
-  // The taller forms leave less empty space above their heads.
-  &--teen { margin-top: -35px; }
-  &--adult { margin-top: -28px; }
 }
 
 // Opening message of the Tama (chats/_intro): the questions the player missed.
@@ -219,7 +242,7 @@ $chat-user-border: #c9649c;
   color: #6b6b7b;
 }
 
-// Bottom of the chat: quick replies + input, always visible (the messages scroll above)
+// Bottom of the chat: the input, always visible (the messages scroll above)
 .chat-composer {
   display: flex;
   flex-direction: column;
@@ -227,16 +250,16 @@ $chat-user-border: #c9649c;
 }
 
 // Quick replies: one tap sends a ready-made question.
-// One line that scrolls sideways if the buttons don't fit.
+// Under the opening message; they go on several lines if they don't fit.
 .chat-quick-replies {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 2px; // room for the focus outline
+  margin-top: -6px; // closer to the opening message than to the next bubbles
 }
 
 .chat-quick-reply-form {
-  flex: 0 0 auto; // never shrinks: the bar scrolls instead
+  flex: 0 0 auto;
   margin: 0;
 }
 
@@ -248,7 +271,8 @@ $chat-user-border: #c9649c;
   color: #6b45b0;
   font-weight: 700;
   font-size: 0.85rem;
-  white-space: nowrap;
+  text-align: left;
+  white-space: normal; // the follow-up suggestions are longer than "Q4"
   cursor: pointer;
 
   &:hover,
