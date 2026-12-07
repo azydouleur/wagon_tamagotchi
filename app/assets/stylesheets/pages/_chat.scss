@@ -219,14 +219,24 @@ $chat-user-border: #c9649c;
   color: #6b6b7b;
 }
 
-// Quick replies under the opening message: one tap sends a ready-made question
-.chat-quick-replies {
+// Bottom of the chat: quick replies + input, always visible (the messages scroll above)
+.chat-composer {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   gap: 8px;
 }
 
+// Quick replies: one tap sends a ready-made question.
+// One line that scrolls sideways if the buttons don't fit.
+.chat-quick-replies {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px; // room for the focus outline
+}
+
 .chat-quick-reply-form {
+  flex: 0 0 auto; // never shrinks: the bar scrolls instead
   margin: 0;
 }
 
@@ -238,11 +248,19 @@ $chat-user-border: #c9649c;
   color: #6b45b0;
   font-weight: 700;
   font-size: 0.85rem;
+  white-space: nowrap;
   cursor: pointer;
 
   &:hover,
   &:focus-visible {
     background: #9966ef;
     color: #fff;
+  }
+
+  // Already asked: quieter, still clickable to come back to it
+  &--asked {
+    border-color: #cdb6f5;
+    background: transparent;
+    color: #cdb6f5;
   }
 }

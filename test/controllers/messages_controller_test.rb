@@ -39,11 +39,11 @@ class MessagesControllerTest < ActionDispatch::IntegrationTest
     assert_nil @llm.question
   end
 
-  test "the turbo stream response resets the form" do
+  test "the turbo stream response refreshes the composer (input + quick replies)" do
     post challenge_chat_messages_path(@challenge),
          params: { message: { content: "What is map?" } }, as: :turbo_stream
 
-    assert_turbo_stream action: :replace, target: "chat_form"
+    assert_turbo_stream action: :replace, target: "chat_composer"
   end
 
   test "the new bubbles are broadcast to the conversation stream" do

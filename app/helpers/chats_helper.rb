@@ -47,9 +47,18 @@ module ChatsHelper
     %(Can you help me understand question #{mistake.number}? "#{mistake.question}" I answered "#{mistake.given_answer}".)
   end
 
-  # Quick replies after a perfect score
-  PERFECT_SCORE_QUICK_REPLIES = [
+  # Quick replies to go further: after a perfect score, or once every
+  # missed question has been asked
+  FOLLOW_UP_QUICK_REPLIES = [
     "Give me a harder example on this topic",
     "What should I learn next?"
   ].freeze
+
+  # Texts the player already sent in this chat (one query). A quick reply is
+  # "asked" when its exact text is among them: the text always comes from
+  # mistake_quick_reply, so the comparison is reliable.
+  def sent_contents(challenge)
+    chat = challenge.chat
+    chat ? chat.messages.where(role: Message::USER_ROLE).pluck(:content).to_set : Set.new
+  end
 end

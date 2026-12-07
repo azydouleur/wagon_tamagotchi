@@ -44,9 +44,38 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
 
     get challenge_chat_path(@challenge)
 
+    # Above the input, outside the scrolling messages: always visible
+    assert_select "#messages .chat-quick-replies", 0
+    assert_select "#chat_composer .chat-quick-replies + form.chat-form", 1
     assert_select ".chat-quick-replies form[action=?]", challenge_chat_messages_path(@challenge), 2
     assert_select ".chat-quick-replies button.chat-quick-reply", text: "Q4"
     assert_select ".chat-quick-replies input[name=?][value*=?]", "message[content]", "question 4? \"Question 4?\" I answered"
+  end
+
+  test "a question already asked is marked, the others stay plain" do
+    answer_all_questions(@challenge, @user, correct: 3) # Q4 and Q5 are wrong
+    Chat.find_or_create_for!(@challenge).messages.create!(
+      role: Message::USER_ROLE,
+      content: %(Can you help me understand question 4? "Question 4?" I answered "Wrong 0".)
+    )
+
+    get challenge_chat_path(@challenge)
+
+    assert_select "button.chat-quick-reply--asked", "Q4 ✓"
+    assert_select "button.chat-quick-reply:not(.chat-quick-reply--asked)", "Q5"
+  end
+
+  test "once every missed question was asked, the bar suggests going further" do
+    answer_all_questions(@challenge, @user, correct: 4) # only Q5 is wrong
+    Chat.find_or_create_for!(@challenge).messages.create!(
+      role: Message::USER_ROLE,
+      content: %(Can you help me understand question 5? "Question 5?" I answered "Wrong 0".)
+    )
+
+    get challenge_chat_path(@challenge)
+
+    assert_select "button.chat-quick-reply", ChatsHelper::FOLLOW_UP_QUICK_REPLIES.size
+    assert_select "button.chat-quick-reply", text: "What should I learn next?"
   end
 
   test "a quick reply goes through the normal chat flow" do
@@ -65,7 +94,7 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
 
     assert_select ".chat-intro", text: /Perfect score, 5\/5!/
     assert_select ".chat-intro__mistakes", 0
-    assert_select ".chat-quick-replies button.chat-quick-reply", ChatsHelper::PERFECT_SCORE_QUICK_REPLIES.size
+    assert_select ".chat-quick-replies button.chat-quick-reply", ChatsHelper::FOLLOW_UP_QUICK_REPLIES.size
   end
 
   test "does not create a chat when the results screen is only viewed" do
