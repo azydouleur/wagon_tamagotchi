@@ -1,5 +1,5 @@
 <% content_for :body_class, "dashboard-layout" %>
-<div class="subpage">
+<div class="subpage subpage--narrow">
   <header class="subpage__header">
     <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" },
                 data: { sound: "ui-back" } %>
@@ -7,20 +7,59 @@
     <span class="subpage__spacer"></span>
   </header>
 
-  <p class="subpage__intro">Your AI study notes from every quiz you finished.</p>
+  <% if @review.quizzes.any? %>
+    <p class="subpage__intro">Start with the questions you still miss, then dig into your study notes by category.</p>
 
-  <% if @challenges.any? %>
-    <div class="recaps">
-      <% @challenges.each do |challenge| %>
-        <%= link_to recap_challenge_path(challenge), class: "recaps__note" do %>
-          <span class="recaps__category"><%= challenge.category %></span>
-          <span class="recaps__meta">Level <%= challenge.level %> · <%= challenge.score %> / <%= Challenge::QUESTIONS_COUNT %></span>
-          <span class="recaps__date"><%= l(challenge.created_at.to_date, format: :long) %></span>
-          <span class="recaps__open">Read ▸</span>
+    <%# B. Questions whose latest attempt was wrong, computed by ReviewList %>
+    <section class="review" aria-labelledby="review-title">
+      <h2 class="review__title" id="review-title">
+        TO REVIEW
+      </h2>
+
+      <% if @review.to_review.any? %>
+        <% if @review.to_review_count > ReviewList::PRIORITY_COUNT %>
+          <p class="review__subtitle">Your <%= ReviewList::PRIORITY_COUNT %> most missed questions out of <%= @review.to_review_count %></p>
         <% end %>
+        <ul class="review__list">
+          <%= render partial: "pages/review_item", collection: @review.priorities, as: :item %>
+        </ul>
+      <% else %>
+        <p class="review__clear">All clear! Every question you missed, you've nailed since.</p>
       <% end %>
-    </div>
+    </section>
+
+    <%# A. Finished quizzes grouped by category: the 5 latest, then the older ones %>
+    <section class="recap-categories" aria-labelledby="categories-title">
+      <h2 class="review__title" id="categories-title">BY CATEGORY</h2>
+
+      <%# Every category starts folded: the player opens the one they want %>
+      <% @review.categories.each do |category| %>
+          <details class="recap-category">
+          <summary class="recap-category__summary">
+            <span class="recap-category__name"><%= category.name %></span>
+            <span class="recap-category__stats">
+              <%= pluralize(category.quizzes.size, "quiz", plural: "quizzes") %> · <%= category.percent %>%
+            </span>
+          </summary>
+
+          <div class="recaps">
+            <%= render partial: "pages/recap_note", collection: category.quizzes.first(5), as: :quiz %>
+          </div>
+
+          <% older = category.quizzes.drop(5) %>
+          <% if older.any? %>
+            <details class="recap-category__more">
+              <summary>Show <%= pluralize(older.size, "older quiz", plural: "older quizzes") %></summary>
+              <div class="recaps">
+                <%= render partial: "pages/recap_note", collection: older, as: :quiz %>
+              </div>
+            </details>
+          <% end %>
+        </details>
+      <% end %>
+    </section>
   <% else %>
+    <p class="subpage__intro">Your AI study notes from every quiz you finished.</p>
     <div class="subpage__empty">
       <p>No recaps yet. Finish a quiz and your Tama writes your first study notes.</p>
       <%= button_to "PLAY", challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>

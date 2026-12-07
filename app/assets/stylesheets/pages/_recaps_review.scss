@@ -1,0 +1,148 @@
+// Module recap: "To review" list + quizzes grouped by category (Developer 4).
+// The study note cards themselves (.recaps, .recaps__note) live in _dashboard.scss.
+
+// Mobile-first column lined up with the navbar on every screen:
+// same 402px of content as .app-navbar (434px - 2 x 16px of padding).
+.subpage.subpage--narrow > * {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 402px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.subpage--narrow .recaps {
+  grid-template-columns: 1fr; // one note per row, even on desktop
+}
+
+.review,
+.recap-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.review__title {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Turret Road", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  color: #ffc65a;
+}
+
+.review__subtitle {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #d3d1c7;
+}
+
+// Top 5 questions to review: one card each, red bar on the left
+.review__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.review__item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #e2574c;
+}
+
+.review__question {
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.review__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+}
+
+.review__misses {
+  color: #d3d1c7;
+}
+
+.review__link {
+  flex: none;
+  font-weight: 700;
+  color: #ffc65a;
+  text-decoration: none;
+
+  &:hover { color: #fff; }
+}
+
+.review__clear {
+  margin: 0;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border-left: 4px solid #6cc47a;
+  font-size: 0.8rem;
+}
+
+// One <details> per category: native open/close, no JavaScript needed
+.recap-category {
+  background: rgba(255, 255, 255, 0.06);
+
+  > .recaps { padding: 0 12px 12px; }
+}
+
+.recap-category__summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+
+  &::before {
+    content: "▸";
+    color: #ffc65a;
+  }
+}
+
+.recap-category[open] > .recap-category__summary::before { content: "▾"; }
+
+.recap-category__name {
+  flex: 1;
+  font-family: "Turret Road", sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+}
+
+.recap-category__stats {
+  font-size: 0.75rem;
+  color: #d3d1c7;
+}
+
+.recap-category__more {
+  padding: 0 12px 12px;
+
+  > summary {
+    padding: 4px 0 10px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #ffc65a;
+  }
+}
