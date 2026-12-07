@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_02_113514) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_134500) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -48,6 +48,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_113514) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["chat_id"], name: "index_messages_on_chat_id"
+  end
+
+  create_table "purchases", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.string "item_key", null: false
+    t.boolean "equipped", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id", "item_key"], name: "index_purchases_on_user_id_and_item_key", unique: true
+    t.index ["user_id"], name: "index_purchases_on_user_id"
   end
 
   create_table "questions", force: :cascade do |t|
@@ -258,6 +268,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_02_113514) do
   add_foreign_key "challenges", "users"
   add_foreign_key "chats", "challenges"
   add_foreign_key "messages", "chats"
+  add_foreign_key "purchases", "users"
   add_foreign_key "questions", "challenges"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

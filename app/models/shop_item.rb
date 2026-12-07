@@ -16,6 +16,15 @@ class ShopItem
     ITEMS.map { |attributes| new(**attributes) }
   end
 
+  # ShopItem.find("cap") => the Cap item, nil if the key is unknown
+  def self.find(key)
+    all.find { |item| item.key == key.to_s }
+  end
+
+  def self.keys
+    ITEMS.map { |attributes| attributes[:key] }
+  end
+
   def initialize(key:, name:, slot:, price:, min_level: nil)
     @key = key
     @name = name

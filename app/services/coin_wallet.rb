@@ -1,4 +1,5 @@
-# Coins of a player, computed by Ruby from the quiz history (no column, no migration).
+# Coins of a player, computed by Ruby (no coins column): coins earned with the
+# quizzes minus the price of the items bought in the shop (purchases).
 # Coins are earned once a quiz is completed:
 #   2 coins per right answer + 5 bonus coins for a perfect quiz (5/5 = 15 coins).
 # About 5 good quizzes buy a first item of the shop (ShopItem prices: 40 to 300).
@@ -21,10 +22,17 @@ class CoinWallet
     @user = user
   end
 
-  # Nothing can be bought yet (shop "coming soon"), so balance = coins earned.
-  # Buying will subtract the purchases here.
   def balance
-    earned
+    earned - spent
+  end
+
+  # Price of every item bought (the catalog is ShopItem, not a table)
+  def spent
+    @spent ||= owned_keys.sum { |key| ShopItem.find(key)&.price.to_i }
+  end
+
+  def owns?(item)
+    owned_keys.include?(item.key)
   end
 
   def can_afford?(item)
@@ -33,6 +41,10 @@ class CoinWallet
 
   def missing_for(item)
     [ item.price - balance, 0 ].max
+  end
+
+  def owned_keys
+    @owned_keys ||= @user.purchases.pluck(:item_key)
   end
 
   # One SQL query: for each challenge of the player, how many questions were

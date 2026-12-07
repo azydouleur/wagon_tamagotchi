@@ -1,0 +1,16 @@
+<%# The Tamagotchi and the shop items it wears (Purchase#equip!).
+    Each item is a 48 x 48 overlay drawn for the Tama's stage (app/assets/images/accessories),
+    laid over the whole sprite: no positioning needed.
+    figure_class gets the page's size and animation (e.g. dashboard__pet-img):
+    the overlays are inside the figure, so they move with the Tama.
+
+    <%= render "shared/tama_figure", user: current_user, src: tama_image(...), figure_class: "shop__pet-img" %>
+%>
+<% stage = tama_form(user.level) %>
+<%= tag.div class: [ "tama-figure", local_assigns[:figure_class] ] do %>
+  <%= image_tag src, alt: local_assigns.fetch(:alt, ""), class: "tama-figure__img" %>
+  <% equipped_items_for(user).each do |item| %>
+    <%= image_tag accessory_overlay_path(stage, item.key), alt: "", title: item.name,
+                  class: "tama-figure__layer tama-figure__layer--#{item.key}" %>
+  <% end %>
+<% end %>

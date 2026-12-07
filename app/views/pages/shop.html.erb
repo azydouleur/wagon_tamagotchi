@@ -9,12 +9,22 @@
 
   <div class="shop">
     <div class="shop__pet">
-      <%= image_tag tama_image("HAPPY", level: current_user.level),
-                    alt: current_user.tama_name.presence || "Your AI pet",
-                    class: "shop__pet-img" %>
+      <%= render "shared/tama_figure", user: current_user,
+                                        src: tama_image("HAPPY", level: current_user.level),
+                                        alt: current_user.tama_name.presence || "Your AI pet",
+                                        figure_class: "shop__pet-img" %>
       <div class="shop__slots">
         <% %w[head neck feet].each do |slot| %>
-          <span class="shop__slot"><span><%= slot.upcase %></span><span>empty</span></span>
+          <% worn = equipped_by_slot[slot] %>
+          <span class="shop__slot <%= "shop__slot--filled" if worn %>">
+            <span><%= slot.upcase %></span>
+            <% if worn %>
+              <%= render "shop/icon", key: worn.item_key %>
+              <span><%= worn.item.name.upcase %></span>
+            <% else %>
+              <span>empty</span>
+            <% end %>
+          </span>
         <% end %>
       </div>
     </div>
@@ -27,9 +37,24 @@
           <% if item.locked_for?(current_user) %>
             <span class="shop__item-lock">UNLOCK AT LV <%= item.min_level %></span>
           <% else %>
-            <%# Coins are counted (CoinWallet); buying itself opens soon %>
-            <% if coin_wallet.can_afford?(item) %>
-              <button type="button" class="shop__buy shop__buy--affordable" disabled><%= item.price %> coins ✓</button>
+            <%# Coins: CoinWallet. Buying: PurchasesController %>
+            <% if (purchase = shop_purchases[item.key]) %>
+              <%# Owned: wear it or take it off (PurchasesController#equip / #unequip) %>
+              <% if purchase.equipped? %>
+                <%= button_to "UNEQUIP", unequip_purchase_path(purchase), method: :patch,
+                              class: "shop__buy shop__buy--equipped", form_class: "shop__buy-form",
+                              data: { sound: "ui-back" } %>
+              <% else %>
+                <%= button_to "EQUIP", equip_purchase_path(purchase), method: :patch,
+                              class: "shop__buy shop__buy--owned", form_class: "shop__buy-form",
+                              data: { sound: "ui-select" } %>
+              <% end %>
+            <% elsif coin_wallet.can_afford?(item) %>
+              <%= button_to "BUY · #{item.price} coins", purchases_path,
+                            params: { item_key: item.key },
+                            class: "shop__buy shop__buy--affordable",
+                            form_class: "shop__buy-form",
+                            data: { sound: "ui-confirm" } %>
             <% else %>
               <button type="button" class="shop__buy" disabled>Need <%= coin_wallet.missing_for(item) %> more</button>
             <% end %>
@@ -39,5 +64,5 @@
     </div>
   </div>
 
-  <p class="subpage__intro">Earn 2 coins per right answer and 5 more for a perfect quiz. Buying opens soon!</p>
+  <p class="subpage__intro">Earn 2 coins per right answer and 5 more for a perfect quiz.</p>
 </div>

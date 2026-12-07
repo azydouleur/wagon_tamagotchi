@@ -1,0 +1,24 @@
+// The Tamagotchi with the items it wears (shared/_tama_figure).
+// Sprites and item overlays share the same 48 x 48 pixel grid: each overlay
+// simply covers the whole sprite, so items need no positioning.
+
+.tama-figure {
+  position: relative;
+}
+
+.tama-figure__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+// One layer per worn item, in the order of the HTML (scarf, boots, head item)
+.tama-figure__layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  pointer-events: none;
+}

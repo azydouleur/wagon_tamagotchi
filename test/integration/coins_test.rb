@@ -39,12 +39,33 @@ class CoinsTest < ActionDispatch::IntegrationTest
     assert_select ".shop__buy--affordable", 0
   end
 
-  test "items the player can afford are highlighted (buying opens soon)" do
-    4.times { |i| answer_all_questions(build_challenge(@user, category: "Ruby"), @user, correct: 5) } # 60 coins
+  test "items the player can afford have a BUY button" do
+    4.times { answer_all_questions(build_challenge(@user, category: "Ruby"), @user, correct: 5) } # 60 coins
 
     get shop_path
 
     assert_select ".coins__amount", "60"
-    assert_select "button.shop__buy--affordable[disabled]", 3 # bow 40, cap 50, scarf 60
+    assert_select "form[action=?] button.shop__buy--affordable", purchases_path, 3 # bow 40, cap 50, scarf 60
+    assert_select "form input[name=item_key][value=bow]", 1
+  end
+
+  test "bought items can be equipped and the balance goes down" do
+    4.times { answer_all_questions(build_challenge(@user, category: "Ruby"), @user, correct: 5) } # 60 coins
+    bow = @user.purchases.create!(item_key: "bow") # 40
+
+    get shop_path
+
+    assert_select ".coins__amount", "20"
+    assert_select "form[action=?] button.shop__buy--owned", equip_purchase_path(bow), text: "EQUIP"
+  end
+
+  test "the slots show what the Tamagotchi wears" do
+    @user.purchases.create!(item_key: "scarf", equipped: true)
+
+    get shop_path
+
+    assert_select ".shop__slot--filled", 1
+    assert_select ".shop__slot--filled", text: /NECK\s*SCARF/
+    assert_select "form[action=?] button.shop__buy--equipped", unequip_purchase_path(@user.purchases.first), text: "UNEQUIP"
   end
 end
