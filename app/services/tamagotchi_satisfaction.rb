@@ -4,6 +4,12 @@ class TamagotchiSatisfaction
   # One percentage point per interval takes 30 hours to empty a full gauge.
   INACTIVITY_INTERVAL = 18.minutes.to_i
   INACTIVITY_PENALTY = BigDecimal("0.1")
+  FEELING_RANK = {
+    "SLEEPY" => 0,
+    "HUNGRY" => 1,
+    "GOOD" => 2,
+    "HAPPY" => 3
+  }.freeze
 
   def initialize(user)
     @user = user
@@ -22,6 +28,12 @@ class TamagotchiSatisfaction
     end
   end
 
+  def degraded_from?(previous_feeling)
+    return false unless FEELING_RANK.key?(previous_feeling)
+
+    FEELING_RANK[feeling] < FEELING_RANK[previous_feeling]
+  end
+
   def reward_completion!(challenge, at:)
     score = score_at(at, excluding_challenge_id: challenge.id)
     @user.update!(satisfaction: [score + 1, MAX_SCORE].min)
@@ -34,7 +46,7 @@ class TamagotchiSatisfaction
     last_activity_at = last_completed_at(excluding_challenge_id) || @user.created_at
     elapsed_intervals = [time - last_activity_at, 0].max.div(INACTIVITY_INTERVAL)
     starting_balance = (@user.satisfaction || STARTING_SCORE).clamp(0, MAX_SCORE)
-    [starting_balance - elapsed_intervals * INACTIVITY_PENALTY, 0].max
+    [starting_balance - (elapsed_intervals * INACTIVITY_PENALTY), 0].max
   end
 
   def last_completed_at(excluding_challenge_id)

@@ -17,6 +17,8 @@ Rails.application.routes.draw do
       patch :unequip
     end
   end
+
+  get "tamagotchi/status", to: "tamagotchis#status", as: :tamagotchi_status
   resource :tamagotchi, only: %i[edit update]
 
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time

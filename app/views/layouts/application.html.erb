@@ -36,6 +36,7 @@
     <% end %>
     <%= render "shared/navbar" unless content_for?(:hide_navbar) %>
     <%= render "shared/flashes" %>
+    <%= render "shared/tamagotchi_notification" if user_signed_in? %>
     <%= yield %>
   </body>
 </html>
