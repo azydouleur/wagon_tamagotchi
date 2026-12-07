@@ -11,6 +11,7 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "shows the chat page of a completed challenge" do
+    @user.update!(level: 3)
     answer_all_questions(@challenge, @user, correct: 2)
 
     get challenge_chat_path(@challenge)
@@ -21,7 +22,7 @@ class ChatsControllerTest < ActionDispatch::IntegrationTest
     assert_select ".chat-page__panel .success-recap__item", 5
     assert_select ".success-recap__item.results-chip--correct", 2
     assert_select ".chat-conversation", 1
-    assert_select "img.chat-page__tama", 1
+    assert_select "img.chat-page__tama--adult[src*=?]", "tamagotchi_adult_normal"
   end
 
   test "the NEXT button leads to the explanations" do

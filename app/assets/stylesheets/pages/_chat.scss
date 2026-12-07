@@ -178,4 +178,8 @@ $chat-user-border: #c9649c;
   margin-bottom: -66px;        // the results start just below its eyes
   clip-path: inset(0 0 33% 0); // cuts the lower part, so it never shows between rows
   image-rendering: pixelated;
+
+  // The taller forms leave less empty space above their heads.
+  &--teen { margin-top: -35px; }
+  &--adult { margin-top: -28px; }
 }
