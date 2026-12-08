@@ -54,7 +54,8 @@ class RecapsPageTest < ActionDispatch::IntegrationTest
 
     assert_select ".recap-category", 2
     assert_select ".recap-category__name", text: "Ruby"
-    assert_select ".recap-category__stats", text: /7 quizzes · 100%/
+    # "Question n?" from the test helper is not in the real bank: 0% of it mastered
+    assert_select ".recap-category__stats", text: /7 quizzes · 0% mastered/
     assert_select ".recap-category__more .recaps__note", 2 # 7 Ruby quizzes: 5 shown + 2 folded
     assert_select ".recaps__note", 8
   end
