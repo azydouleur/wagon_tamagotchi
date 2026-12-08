@@ -65,3 +65,110 @@
     font-size: 1rem;
   }
 }
+
+// ---- Duel ranking (top of the DUELS page) ----
+
+// MY RANKING: label / value pairs on 2 columns, framed with blue lines
+.ranking-me {
+  border-top: 2px solid $blue;
+  border-bottom: 2px solid $blue;
+  padding: 12px 4px;
+}
+
+.ranking-me__grid {
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  gap: 6px 12px;
+  margin: 0;
+  font-family: "Space Mono", monospace;
+  font-size: 0.85rem;
+
+  dt {
+    color: #6ea8fe;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+}
+
+.ranking__summary {
+  margin: 0;
+  padding: 4px 0;
+  color: #6ea8fe;
+  font-family: "Turret Road", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  list-style: none;
+
+  &::-webkit-details-marker { display: none; }
+}
+
+details.ranking > .ranking__summary::before { content: "▸ "; }
+details.ranking[open] > .ranking__summary::before { content: "▾ "; }
+
+.ranking__table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-family: "Space Mono", monospace;
+  font-size: 0.8rem;
+
+  th {
+    padding: 4px;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  td {
+    padding: 6px 4px;
+    color: rgba(255, 255, 255, 0.6);
+    text-align: right;
+  }
+
+  th:first-child,
+  td:first-child,
+  th:nth-child(2),
+  .ranking__name {
+    text-align: left;
+  }
+}
+
+.ranking__name {
+  overflow-wrap: anywhere;
+}
+
+// The player's own line stands out, like in an arcade leaderboard
+.ranking__row--me td {
+  color: #fff;
+  font-weight: 700;
+}
+
+.ranking__duel {
+  width: 32px;
+  height: 28px;
+  padding: 0;
+  border: 2px solid $yellow;
+  background: transparent;
+  color: $yellow;
+  font-size: 0.9rem;
+  line-height: 1;
+
+  &:disabled {
+    border-color: rgba(255, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.25);
+    cursor: not-allowed;
+  }
+}
+
+.ranking__empty {
+  margin: 6px 0 0;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.6);
+}

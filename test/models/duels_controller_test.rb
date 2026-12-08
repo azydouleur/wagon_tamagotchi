@@ -37,6 +37,20 @@ class DuelsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to challenge_url(Duel.last.opponent_challenge)
   end
 
+  test "the duels page starts with my ranking and my rivals" do
+    get duels_url
+    assert_select ".ranking-me dd", text: "#1"
+    assert_select ".ranking__empty"
+
+    post duels_url(opponent_id: @bob.id)
+    get duels_url
+
+    assert_select ".ranking__row", 2
+    assert_select ".ranking__row--me .ranking__name", text: "alice"
+    # Bob is in a running duel with Alice: no rematch button yet
+    assert_select ".ranking__row button.ranking__duel[disabled]", 1
+  end
+
   test "an outsider cannot play someone else's duel" do
     post duels_url(opponent_id: @bob.id)
     sign_in create_player("carol")
