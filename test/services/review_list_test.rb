@@ -43,6 +43,7 @@ class ReviewListTest < ActiveSupport::TestCase
     assert_equal "Question 5?", item.question
     assert_equal 2, item.misses
     assert_equal second.id, item.challenge_id
+    assert_equal 1, item.level
   end
 
   test "priorities: most missed first, then most recently missed, 5 at most" do
@@ -55,6 +56,12 @@ class ReviewListTest < ActiveSupport::TestCase
     assert_equal ["Ruby", "Question 5?", 2], priorities.first.to_h.values_at(:category, :question, :misses)
     assert_equal ["SQL"], priorities.drop(1).map(&:category).uniq # missed after Ruby's Question 4
     assert_equal 6, ReviewList.new(@user).to_review_count
+  end
+
+  test "each question to review knows the level of its quiz" do
+    answer_all_questions(build_challenge(@user, category: "SQL", level: 2), @user, correct: 4)
+
+    assert_equal [["SQL", 2]], ReviewList.new(@user).to_review.map { |item| [item.category, item.level] }
   end
 
   test "ignores unfinished quizzes and other players" do

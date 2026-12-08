@@ -21,7 +21,7 @@ class ReviewList
 
   # A question to revisit; `challenge_id` is the quiz of the latest miss,
   # whose recap page explains it.
-  Item = Struct.new(:category, :question, :misses, :last_missed_at, :challenge_id, keyword_init: true)
+  Item = Struct.new(:category, :level, :question, :misses, :last_missed_at, :challenge_id, keyword_init: true)
 
   # `mastered`: bank questions of the category (levels 1, 2 and 3 together)
   # whose latest answer is right; `total`: all the bank questions of the category.
@@ -103,7 +103,7 @@ class ReviewList
   def review_item(category, question, attempts)
     return if attempts.last[:correct]
 
-    Item.new(category: category, question: question,
+    Item.new(category: category, level: attempts.last[:level], question: question,
              misses: attempts.count { |row| !row[:correct] },
              last_missed_at: attempts.last[:answered_at],
              challenge_id: attempts.last[:challenge_id])
