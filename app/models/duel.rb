@@ -13,6 +13,8 @@ class Duel < ApplicationRecord
 
   validate :opponent_is_another_player
   validate :no_unfinished_duel_between_players, on: :create
+  # Real-time badge on the challenged player's home page
+  after_create_commit :broadcast_badge
 
   scope :involving, ->(user) { where(challenger: user).or(where(opponent: user)) }
 
@@ -103,5 +105,10 @@ class Duel < ApplicationRecord
     between = Duel.where(challenger: challenger, opponent: opponent)
                   .or(Duel.where(challenger: opponent, opponent: challenger))
     errors.add(:base, "A duel with this player is still running") unless between.all?(&:finished?)
+  end
+
+  def broadcast_badge
+    broadcast_replace_to [ opponent, :duels ], target: "duel-badge", partial: "duels/badge",
+                         locals: { count: Duel.pending_count_for(opponent) }
   end
 end

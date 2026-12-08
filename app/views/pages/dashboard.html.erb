@@ -1,4 +1,6 @@
 <% content_for :body_class, "dashboard-layout" %>
+<%# Real-time channel of this player: updates the duel badge %>
+<%= turbo_stream_from current_user, :duels %>
 <div class="dashboard">
   <span class="dashboard__star" style="left: 8%; top: 22%;"></span>
   <span class="dashboard__star" style="left: 92%; top: 34%; animation-delay: 0.9s;"></span>
@@ -57,5 +59,9 @@
       <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
     <% end %>
     <%= button_to "PLAY", challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
+    <%= link_to duels_path, class: "btn-pixel dashboard__duels" do %>
+      DUELS
+      <%= render "duels/badge", count: @pending_duels_count %>
+    <% end %>
   </div>
 </div>
