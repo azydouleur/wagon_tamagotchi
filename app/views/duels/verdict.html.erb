@@ -1,0 +1,13 @@
+<%# Shown on the success page when the quiz belongs to a duel %>
+<% points = duel.points_for(current_user) %>
+<p class="duel-verdict">
+  <% if points.nil? %>
+    Waiting for <%= tama_name_for(duel.rival_of(current_user)) %> to finish the duel.
+  <% elsif points == Duel::WIN_POINTS %>
+    DUEL WON · +<%= points %> PTS · +<%= duel.coins_for(current_user) %> COINS
+  <% elsif points == Duel::TIE_POINTS %>
+    DUEL TIED · +<%= points %> PTS · +<%= duel.coins_for(current_user) %> COINS
+  <% else %>
+    DUEL LOST · +0 PTS · +0 COINS
+  <% end %>
+</p>

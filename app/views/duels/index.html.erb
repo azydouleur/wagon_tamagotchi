@@ -1,0 +1,37 @@
+<% content_for :body_class, "dashboard-layout" %>
+<div class="subpage subpage--narrow">
+  <header class="subpage__header">
+    <%= link_to "◂", root_path, class: "subpage__back", aria: { label: "Back to your Tamagotchi" },
+                data: { sound: "ui-back" } %>
+    <h1 class="subpage__title">DUELS</h1>
+    <span class="subpage__spacer"></span>
+  </header>
+
+  <p class="duel-points">MY DUEL POINTS: <%= @points %></p>
+
+  <%= link_to "NEW DUEL", new_duel_path, class: "btn-pixel" %>
+
+  <% if @duels.any? %>
+    <ul class="duel-list">
+      <% @duels.each do |duel| %>
+        <% rival = duel.rival_of(current_user) %>
+        <li class="duel-list__item">
+          <span>VS <%= tama_name_for(rival) %></span>
+          <% if !duel.played_by?(current_user) %>
+            <%= button_to "PLAY", play_duel_path(duel), class: "btn-pixel btn-pixel--compact",
+                          data: { sound: "quiz-start" } %>
+          <% elsif !duel.finished? %>
+            <span>Waiting for <%= tama_name_for(rival) %>…</span>
+          <% else %>
+            <span>
+              <%= duel.challenge_for(current_user).score %> - <%= duel.challenge_for(rival).score %>
+              · +<%= duel.points_for(current_user) %> PTS · +<%= duel.coins_for(current_user) %> COINS
+            </span>
+          <% end %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="subpage__empty">No duel yet. Challenge a player!</p>
+  <% end %>
+</div>

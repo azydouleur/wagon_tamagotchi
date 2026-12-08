@@ -8,7 +8,12 @@
 <%= render "challenges/recap_list", rows: questions.zip(results), score: score %>
 
   <h1 class="success-page__title"><%= success_title(score) %></h1>
-  <p class="success-page__coins">+<%= CoinWallet.coins_for_score(score) %> COINS</p>
+  <%# A duel quiz only pays according to its result %>
+  <% if @duel %>
+    <%= render "duels/verdict", duel: @duel %>
+  <% else %>
+    <p class="success-page__coins">+<%= CoinWallet.coins_for_score(score) %> COINS</p>
+  <% end %>
 
   <%= image_tag success_tama_image(score, level: current_user.level),
                 alt: "#{tama_name_for(challenge.user)} after the quiz",
