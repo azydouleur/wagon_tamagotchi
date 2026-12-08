@@ -4,7 +4,7 @@ class Message < ApplicationRecord
   ROLES = [ USER_ROLE, ASSISTANT_ROLE ].freeze
 
   # Protects the AI call (cost + prompt size) from huge user inputs.
-  MAX_USER_CONTENT_LENGTH = 180
+  MAX_USER_CONTENT_LENGTH = 300
 
   belongs_to :chat
 
