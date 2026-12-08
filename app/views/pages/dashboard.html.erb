@@ -1,7 +1,11 @@
 <% content_for :body_class, "dashboard-layout" %>
 <%# Real-time channel of this player: updates the duel badge %>
 <%= turbo_stream_from current_user, :duels %>
-<div class="dashboard">
+<%# data-controller="snake": tap the pet 5 times -> it asks to play Snake (shared/_snake_easter_egg) %>
+<div class="dashboard" data-controller="snake"
+     data-snake-goal-value="<%= ShopItem::SNAKE_HAT_GOAL %>"
+     data-snake-unlocked-value="<%= current_user.purchases.exists?(item_key: ShopItem::SNAKE_HAT_KEY) %>"
+     data-snake-reward-url-value="<%= snake_reward_purchases_path %>">
   <span class="dashboard__star" style="left: 8%; top: 22%;"></span>
   <span class="dashboard__star" style="left: 92%; top: 34%; animation-delay: 0.9s;"></span>
   <span class="dashboard__star" style="left: 4%; top: 70%; animation-delay: 1.6s;"></span>
@@ -32,9 +36,17 @@
 
   <% feeling = @tamagotchi_satisfaction.feeling %>
   <div class="dashboard__pet dashboard__pet--<%= feeling.downcase %>" data-tama-feeling="<%= feeling %>">
-    <p class="dashboard__speech"><%= tama_speech(feeling) %></p>
+    <p class="dashboard__speech" data-snake-target="speech"><%= tama_speech(feeling) %></p>
+    <%# Shown after 5 taps on the pet (snake_controller.js#petTap) %>
+    <div class="dashboard__speech snake-ask" data-snake-target="ask" hidden>
+      <span>Psst... wanna play something cool?</span>
+      <span class="snake-ask__btns">
+        <button type="button" class="snake-ask__btn snake-ask__btn--yes" data-action="snake#accept">YES!</button>
+        <button type="button" class="snake-ask__btn" data-action="snake#decline" data-sound="ui-back">NO</button>
+      </span>
+    </div>
     <button type="button" class="dashboard__pet-button" aria-label="Pet <%= tama_name_for(current_user) %>"
-            data-sound="tama-pet">
+            data-sound="tama-pet" data-action="click->snake#petTap">
       <%= render "shared/tama_figure", user: current_user,
                                         src: tama_image(feeling, level: current_user.level),
                                         figure_class: "dashboard__pet-img" %>
@@ -61,4 +73,6 @@
       <%= render "duels/badge", count: @pending_duels_count %>
     <% end %>
   </div>
+
+  <%= render "shared/snake_easter_egg" %>
 </div>

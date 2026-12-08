@@ -21,8 +21,8 @@ class PagesController < ApplicationController
   end
 
   # GET /shop
-  # Items are shown already; buying comes with the reward system.
+  # Secret items (Snake hat) only show up once the player has won them.
   def shop
-    @items = ShopItem.all
+    @items = ShopItem.visible_for(current_user)
   end
 end

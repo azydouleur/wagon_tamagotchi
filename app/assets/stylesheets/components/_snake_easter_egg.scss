@@ -1,0 +1,164 @@
+// app/assets/stylesheets/components/_snake_easter_egg.scss
+// Snake easter egg (shared/_snake_easter_egg, snake_controller.js):
+// tap the pet 5 times on the dashboard, it asks to play, YES opens Snake.
+// Same look as the rest of the app: square pixel borders, Turret Road titles,
+// Space Mono texts, yellow .shop__buy buttons (pages/_dashboard.scss).
+
+$snake-card: #2f2d4a;
+$snake-border: #4a4766;
+$snake-dark: #1b1a2c;
+$snake-gold: #ffc65a;
+$snake-lilac: #b9a3f0;
+$snake-star: #e6d3a3;
+
+// ---------- Pet: 5 quick taps (dashboard) ----------
+// No double-tap zoom on phones, so 5 quick taps on the pet all count.
+.dashboard__pet-button { touch-action: manipulation; }
+
+// ---------- Pet asks "wanna play something cool?" (dashboard) ----------
+// The bubble reuses .dashboard__speech (colour follows the pet's mood).
+.snake-ask {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  &[hidden] { display: none; }
+}
+.snake-ask__btns { display: flex; gap: 8px; }
+.snake-ask__btn {
+  min-width: 64px; padding: 4px 12px;
+  background: transparent; border: 2px solid $snake-dark; border-radius: 0;
+  color: $snake-dark; font-family: "Space Mono", monospace; font-weight: 700; font-size: .8rem;
+  cursor: pointer;
+
+  &--yes {
+    background: $snake-gold; border-color: $snake-gold; border-bottom: 4px solid #e09a2a;
+  }
+  &:hover, &:focus-visible { filter: brightness(1.08); outline: none; }
+  &:active { transform: translateY(2px); }
+}
+
+// ---------- Overlay and game window ----------
+.snake-overlay {
+  position: fixed; inset: 0; z-index: 100;
+  display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  background: rgba(20, 19, 34, .96);
+  touch-action: none;            // no scrolling or zooming while swiping
+  &.on { display: flex; }
+}
+.snake-box {
+  position: relative;
+  width: 436px;
+  background: $snake-card;
+  border: 2px solid $snake-border;
+  box-shadow: 0 6px 0 $snake-dark;
+}
+.snake-hd {
+  height: 48px; padding: 0 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: $snake-dark; border-bottom: 2px solid $snake-border;
+  color: #fff; font-family: "Space Mono", monospace; font-weight: 700; font-size: 20px;
+}
+.snake-hd__l { display: flex; align-items: center; gap: 10px; }
+.snake-x, .snake-x:hover, .snake-x:focus {
+  background: transparent; border: none; outline: none; box-shadow: none;
+  color: #fff; font-size: 20px; cursor: pointer; padding: 0 4px;
+}
+.snake-cvw { padding: 12px; canvas { display: block; } }
+.snake-msg { text-align: center; font-family: "Space Mono", monospace; font-size: 13px; color: $snake-lilac; }
+.snake-msg__touch { display: none; }
+
+// ---------- Arrow buttons under the board (computer and phone) ----------
+.snake-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 56px);
+  grid-template-rows: repeat(2, 56px);
+  gap: 8px;
+  button {
+    background: $snake-card; border: 2px solid $snake-border; border-radius: 0;
+    color: $snake-gold; font-size: 22px;
+    -webkit-tap-highlight-color: transparent; user-select: none;
+    cursor: pointer;
+    &:hover { border-color: $snake-lilac; }
+    &:active { background: $snake-border; transform: translateY(2px); }
+  }
+}
+.snake-pad__u { grid-column: 2; grid-row: 1; }
+.snake-pad__l { grid-column: 1; grid-row: 2; }
+.snake-pad__d { grid-column: 2; grid-row: 2; }
+.snake-pad__r { grid-column: 3; grid-row: 2; }
+
+// Phones and tablets: other start hint (no keyboard)
+@media (hover: none) and (pointer: coarse) {
+  .snake-msg__keys { display: none; }
+  .snake-msg__touch { display: inline; }
+}
+
+// ---------- "Secret item unlocked" screen ----------
+.snake-unlock {
+  position: absolute; inset: 0; z-index: 2;
+  display: none; align-items: center; justify-content: center; padding: 16px;
+  background: rgba(27, 26, 44, .88);
+  &.on { display: flex; }
+}
+.snake-unlock__card {
+  width: 100%; max-width: 290px;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 16px 16px 18px;
+  background: $snake-card;
+  border: 2px solid $snake-gold;
+  box-shadow: 0 6px 0 $snake-dark;
+  color: #fff; text-align: center;
+  animation: unlock-pop .3s steps(3) both;
+}
+.snake-unlock__badge {
+  padding: 2px 8px;
+  background: $snake-gold; color: $snake-dark;
+  font-family: "Space Mono", monospace; font-weight: 700; font-size: .75rem;
+}
+.snake-unlock__stage {
+  position: relative; width: 100%; height: 92px;
+  display: flex; align-items: center; justify-content: center;
+}
+.snake-unlock__icon {
+  width: 128px; height: 80px;
+  object-fit: contain; image-rendering: pixelated;
+  animation: hat-bob 1.2s steps(2) infinite;
+}
+.snake-unlock__spark {
+  position: absolute;
+  color: $snake-star; font-family: "Space Mono", monospace; font-weight: 700; font-size: 20px; line-height: 1;
+  animation: star-twinkle 1.6s steps(4) infinite;
+  &--1 { left: 12%; top: 8%; }
+  &--2 { right: 14%; top: 26%; font-size: 15px; animation-delay: .5s; }
+  &--3 { left: 24%; bottom: 0; font-size: 12px; animation-delay: 1s; }
+}
+.snake-unlock__title {
+  font-family: "Turret Road", sans-serif; font-weight: 800; font-size: 1.8rem;
+  letter-spacing: .06em; line-height: 1; color: $snake-gold;
+}
+.snake-unlock__name {
+  font-family: "Turret Road", sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: .04em;
+}
+.snake-unlock__text {
+  font-family: "Space Mono", monospace; font-size: .75rem; color: $snake-lilac;
+}
+.snake-unlock__btns {
+  width: 100%; margin-top: 6px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+@keyframes star-twinkle {
+  0%, 100% { opacity: .45; }
+  50% { opacity: 1; text-shadow: 0 0 10px $snake-star; }
+}
+@keyframes unlock-pop {
+  from { transform: scale(.6); opacity: 0; }
+  to   { transform: scale(1);  opacity: 1; }
+}
+@keyframes hat-bob { 50% { transform: translateY(-5px); } }
+
+// ---------- Small screens ----------
+@media (max-width: 460px) {
+  .snake-box { width: 100vw; border-left: 0; border-right: 0; }
+  .snake-cvw canvas { width: 100% !important; height: auto !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .snake-unlock__icon, .snake-unlock__spark, .snake-unlock__card { animation: none; }
+}
