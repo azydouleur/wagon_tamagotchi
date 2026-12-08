@@ -20,6 +20,9 @@ class UserAnswer < ApplicationRecord
     question = answer.question
     challenge = question.challenge
 
+    # A duel gives coins only, never XP
+    return false if Duel.for_challenge(challenge)
+
     previous_success = user.user_answers
       .joins(answer: { question: :challenge })
       .where(answers: { score: Answer::CORRECT_SCORE })
@@ -28,6 +31,7 @@ class UserAnswer < ApplicationRecord
         category: challenge.category,
         level: challenge.level
       })
+      .where.not(challenges: { id: Duel.quiz_ids }) # a duel success does not count
       .where("user_answers.id < ?", id)
       .exists?
 

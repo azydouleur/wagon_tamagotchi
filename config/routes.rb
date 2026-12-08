@@ -21,6 +21,11 @@ Rails.application.routes.draw do
   get "tamagotchi/status", to: "tamagotchis#status", as: :tamagotchi_status
   resource :tamagotchi, only: %i[edit update]
 
+  # Asynchronous duels between two players
+  resources :duels, only: %i[index new create] do
+    post :play, on: :member
+  end
+
   # QCM flow (Quiz Flow): one challenge = 5 questions, answered one at a time
   resources :challenges, only: [:create, :show] do
     # GET /challenges/resume goes back to the unfinished challenge
