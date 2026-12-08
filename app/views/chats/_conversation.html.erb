@@ -7,8 +7,8 @@
   <div id="messages" class="chat-conversation__messages" aria-live="polite"
        data-controller="chat-scroll">
     <%= render "chats/intro", challenge: challenge %>
-    <%= render "chats/quick_replies", challenge: challenge %>
     <%= render partial: "messages/message", collection: chat_messages_for(challenge), as: :message %>
+    <%= render "chats/quick_replies", challenge: challenge %>
   </div>
 
   <%= render "messages/composer", challenge: challenge %>
