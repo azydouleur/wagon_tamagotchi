@@ -6,26 +6,25 @@ class TamagotchisControllerTest < ActionDispatch::IntegrationTest
     sign_in @user
   end
 
-  test "shows the rename page" do
-    @user.update!(level: 3)
-    get edit_tamagotchi_url
+  test "shows the rename form in settings" do
+    get edit_user_registration_url
 
     assert_response :success
-    assert_select "img.rename__pet[src*=?]", "tamagotchi_adult_full"
-    assert_select "input[name=?][value=?]", "user[tama_name]", "Tama"
+    assert_select "form[action=?] input[name=?][value=?]", tamagotchi_path, "user[tama_name]", "Tama"
   end
 
   test "renames the pet" do
     patch tamagotchi_url, params: { user: { tama_name: "Bobo" } }
 
-    assert_redirected_to root_path
+    assert_redirected_to edit_user_registration_path
     assert_equal "Bobo", @user.reload.tama_name
   end
 
   test "refuses an invalid name" do
     patch tamagotchi_url, params: { user: { tama_name: "no spaces!" } }
 
-    assert_response :unprocessable_entity
+    assert_redirected_to edit_user_registration_path
+    assert_equal "only letters, numbers and underscores", flash[:alert]
     assert_equal "Tama", @user.reload.tama_name
   end
 end

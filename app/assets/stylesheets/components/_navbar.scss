@@ -59,23 +59,6 @@
     }
   }
 
-  &__rename {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    flex: none;
-    background: #7345b4;
-    color: #fff;
-    text-decoration: none;
-
-    &:hover {
-      background: #8e5fe0;
-      color: #fff;
-    }
-  }
-
   &__toggle {
     display: flex;
     flex-direction: column;
