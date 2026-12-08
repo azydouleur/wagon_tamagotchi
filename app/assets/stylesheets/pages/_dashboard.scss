@@ -10,6 +10,7 @@
   grid-template-columns: minmax(0, 402px);
   grid-template-areas:
     "gauges"
+    "streak"
     "pet"
     "daily"
     "recap"
@@ -70,6 +71,21 @@
 .dashboard__streak-label {
   font-family: "Space Mono", monospace;
   font-size: 0.6rem;
+}
+
+// One line under the flame: next streak bonus, or the one won today
+.dashboard__streak-hint {
+  grid-area: streak;
+  margin: -6px 0 0;
+  font-family: "Space Mono", monospace;
+  font-size: 0.7rem;
+  text-align: center;
+  color: #f5b97a;
+}
+
+.dashboard__streak-hint--won {
+  color: #ffc65a;
+  font-weight: 700;
 }
 
 .gauge {

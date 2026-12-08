@@ -6,7 +6,8 @@ class PagesController < ApplicationController
 
   def dashboard
     @tamagotchi_satisfaction = TamagotchiSatisfaction.new(current_user)
-    @streak = PlayStreak.new(current_user).days
+    @play_streak = PlayStreak.new(current_user)
+    @streak = @play_streak.days
     @daily_missions = DailyMissions.new(current_user).today
     @to_review_count = ReviewList.new(current_user).to_review_count
     @pending_duels_count = Duel.pending_count_for(current_user)
