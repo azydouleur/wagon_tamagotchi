@@ -1,6 +1,6 @@
 Dépôt GitHub : https://github.com/azydouleur/wagon_tamagotchi
 
-Nous sommes quatre développeurs et disposons de deux à trois jours pour livrer le MVP.
+Nous sommes quatre développeurs.
 
 **Règles communes :**
 
@@ -19,3 +19,19 @@ Nous sommes quatre développeurs et disposons de deux à trois jours pour livrer
 - Une réponse validée ne peut plus être modifiée.
 - Aucune fiche de révision n'est prévue.
 - Chaque fonctionnalité doit être testée avant de créer une Pull Request.
+
+## Stack
+
+Ruby 3.3.5, Rails 8.1, PostgreSQL, Hotwire (importmap), Bootstrap 5.3, Devise, ruby_llm 1.16.
+
+## Commandes
+
+- `bin/setup` : installer le projet
+- `bin/dev` : lancer l'application
+- `bin/rails test` : lancer les tests
+- `bin/rubocop` : vérifier le style
+- `bin/ci` : tout vérifier avant une PR (style, sécurité, tests, seeds)
+
+## Tests
+
+- Les tests ne font aucun appel réel à l'IA : remplacer `client_factory` par un faux client.
