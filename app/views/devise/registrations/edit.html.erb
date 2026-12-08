@@ -1,6 +1,16 @@
 <div class="settings">
   <h1 class="settings__title">SETTINGS</h1>
 
+  <%# Rename the pet: separate form, so no password is needed %>
+  <section class="settings__rename">
+    <%= form_with model: current_user, url: tamagotchi_path, method: :patch do |f| %>
+      <%= f.label :tama_name, "Your Tamagotchi's name", class: "form-label" %>
+      <%= f.text_field :tama_name, class: "form-control", maxlength: 20, required: true, autocomplete: "off" %>
+      <p class="form-text">Letters, numbers and _ only · 20 characters max</p>
+      <%= f.submit "SAVE NAME", class: "btn-pixel" %>
+    <% end %>
+  </section>
+
   <%= simple_form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
     <%= f.error_notification %>
 

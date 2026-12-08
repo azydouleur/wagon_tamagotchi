@@ -19,7 +19,7 @@ Rails.application.routes.draw do
   end
 
   get "tamagotchi/status", to: "tamagotchis#status", as: :tamagotchi_status
-  resource :tamagotchi, only: %i[edit update]
+  resource :tamagotchi, only: %i[update]
 
   # Asynchronous duels between two players
   resources :duels, only: %i[index new create] do

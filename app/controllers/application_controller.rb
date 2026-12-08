@@ -8,6 +8,5 @@ class ApplicationController < ActionController::Base
   # Allow the Tamagotchi name on sign up and on account edit.
   def configure_permitted_parameters
     devise_parameter_sanitizer.permit(:sign_up, keys: [:tama_name])
-    devise_parameter_sanitizer.permit(:account_update, keys: [:tama_name])
   end
 end

@@ -5,19 +5,15 @@ class TamagotchisController < ApplicationController
     "SLEEPY" => "Your Tamagotchi is exhausted!"
   }.freeze
 
-  # GET /tamagotchi/edit
-  # Small page to rename the pet (opened from the navbar menu).
-  def edit
-  end
-
   # PATCH /tamagotchi
+  # Renames the pet from the Settings page.
   def update
     current_user.tama_name = params.require(:user)[:tama_name].to_s.strip
 
     if current_user.save(context: :rename)
-      redirect_to root_path, notice: "Your Tamagotchi is now called #{current_user.tama_name}."
+      redirect_to edit_user_registration_path, notice: "Your Tamagotchi is now called #{current_user.tama_name}."
     else
-      render :edit, status: :unprocessable_entity
+      redirect_to edit_user_registration_path, alert: current_user.errors[:tama_name].to_sentence
     end
   end
 

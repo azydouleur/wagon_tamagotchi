@@ -570,63 +570,6 @@
   color: #b9a3f0;
 }
 
-// Rename page
-.rename {
-  width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 16px;
-}
-
-.rename__pet {
-  width: 200px;
-  image-rendering: pixelated;
-}
-
-.rename__form {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  label {
-    font-size: 0.8rem;
-  }
-
-  input[type="text"] {
-    height: 48px;
-    padding: 0 12px;
-    border: 2px solid #1b1a2c;
-    border-radius: 0;
-    font-family: "Space Mono", monospace;
-    font-size: 1rem;
-
-    &:focus {
-      outline: none;
-      border-color: #8e5fe0;
-      box-shadow: 0 0 0 3px rgba(142, 95, 224, 0.4);
-    }
-  }
-
-  .btn-pixel {
-    width: 100%;
-    max-width: none;
-    margin-top: 8px;
-  }
-}
-
-.rename__hint,
-.rename__error {
-  margin: 0;
-  font-size: 0.75rem;
-}
-
-.rename__hint { color: #d3d1c7; }
-.rename__error { color: #fd6b8b; }
-
 // Keep the content below the floating navbar
 body.dashboard-layout .subpage {
   padding-top: 76px;
