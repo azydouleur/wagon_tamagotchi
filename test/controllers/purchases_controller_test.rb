@@ -53,10 +53,10 @@ class PurchasesControllerTest < ActionDispatch::IntegrationTest
 
   test "refuses an item locked by the level" do
     assert_no_difference "Purchase.count" do
-      post purchases_path, params: { item_key: "crown" } # level 5
+      post purchases_path, params: { item_key: "crown" } # level 3 at 80%
     end
 
-    assert_equal "The crown unlocks at level 5.", flash[:alert]
+    assert_equal "The crown unlocks at level 3 at 80%.", flash[:alert]
   end
 
   test "refuses an unknown item" do

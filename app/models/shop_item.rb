@@ -1,7 +1,7 @@
 # Items of the shop. No database table yet: the list is fixed here.
 # Buying needs coins, which come with the reward system (not built yet).
 class ShopItem
-  attr_reader :key, :name, :slot, :price, :min_level
+  attr_reader :key, :name, :slot, :price, :min_level, :min_percent
 
   ITEMS = [
     { key: "cap", name: "Cap", slot: "head", price: 50 },
@@ -9,7 +9,7 @@ class ShopItem
     { key: "scarf", name: "Scarf", slot: "neck", price: 60 },
     { key: "shades", name: "Shades", slot: "head", price: 150 },
     { key: "bow", name: "Bow", slot: "head", price: 40 },
-    { key: "crown", name: "Crown", slot: "head", price: 300, min_level: 5 }
+    { key: "crown", name: "Crown", slot: "head", price: 300, min_level: 3, min_percent: 80 }
   ].freeze
 
   def self.all
@@ -25,15 +25,27 @@ class ShopItem
     ITEMS.map { |attributes| attributes[:key] }
   end
 
-  def initialize(key:, name:, slot:, price:, min_level: nil)
+  def initialize(key:, name:, slot:, price:, min_level: nil, min_percent: nil)
     @key = key
     @name = name
     @slot = slot
     @price = price
     @min_level = min_level
+    @min_percent = min_percent
   end
 
+  # Locked below min_level, or at min_level while the XP gauge is under min_percent.
+  # Both come from LevelProgress, so they always describe the same level.
   def locked_for?(user)
-    min_level.present? && user.level.to_i < min_level
+    return false if min_level.nil?
+
+    progress = LevelProgress.new(user)
+    progress.level < min_level ||
+      (progress.level == min_level && progress.percent < min_percent.to_i)
+  end
+
+  # "level 3 at 80%", or "level 3" when there is no percentage to reach
+  def unlock_requirement
+    [ "level #{min_level}", ("#{min_percent}%" if min_percent) ].compact.join(" at ")
   end
 end
