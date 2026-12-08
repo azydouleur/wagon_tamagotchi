@@ -9,7 +9,11 @@ class ShopItem
     { key: "scarf", name: "Scarf", slot: "neck", price: 60 },
     { key: "shades", name: "Shades", slot: "head", price: 150 },
     { key: "bow", name: "Bow", slot: "head", price: 40 },
-    { key: "crown", name: "Crown", slot: "head", price: 300, min_level: 3, min_percent: 80 }
+    { key: "crown", name: "Crown", slot: "head", price: 300, min_level: 3, min_percent: 80 },
+    # Developer items, unlocked at level 2
+    { key: "duck_hat", name: "Duck hat", slot: "head", price: 100, min_level: 2 },
+    { key: "headset", name: "Headset", slot: "head", price: 120, min_level: 2 },
+    { key: "rails_skates", name: "Rails skates", slot: "feet", price: 120, min_level: 2 }
   ].freeze
 
   def self.all
