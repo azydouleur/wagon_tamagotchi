@@ -2,12 +2,6 @@
   <%# Pet name on the left; visitors have no pet yet, so they see the app name %>
   <div class="app-navbar__left">
     <%= link_to (user_signed_in? ? tama_name_for(current_user) : "TamagotMe"), root_path, class: "app-navbar__name" %>
-    <% if user_signed_in? %>
-      <%# Pencil: opens the page to rename the pet %>
-      <%= link_to edit_tamagotchi_path, class: "app-navbar__rename", aria: { label: "Rename #{tama_name_for(current_user)}" } do %>
-        <span aria-hidden="true">✎</span>
-      <% end %>
-    <% end %>
   </div>
 
   <div class="app-navbar__controls">
