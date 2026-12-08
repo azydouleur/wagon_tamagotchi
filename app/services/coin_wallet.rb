@@ -1,6 +1,6 @@
 # Coins of a player, computed by Ruby (no coins column): coins earned with the
-# quizzes, the duels (Duel#coins_for) and the daily missions (DailyMissions,
-# 5 per mission), minus the price
+# quizzes, the duels (Duel#coins_for), the daily missions (DailyMissions,
+# 5 per mission) and the streaks (PlayStreak), minus the price
 # of the items bought in the shop (purchases).
 # Coins are earned once a quiz is completed:
 #   2 coins per right answer + 5 bonus coins for a perfect quiz (5/5 = 15 coins).
@@ -50,7 +50,7 @@ class CoinWallet
   end
 
   def earned
-    @earned ||= quiz_coins + duel_coins + DailyMissions.new(@user).coins
+    @earned ||= quiz_coins + duel_coins + DailyMissions.new(@user).coins + PlayStreak.new(@user).coins
   end
 
   private

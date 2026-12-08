@@ -25,6 +25,11 @@
                               percent: xp_percent(current_user) %>
   </div>
 
+  <%# Streak bonus: the coins won today, or the next ones to win %>
+  <% if (hint = streak_hint(@play_streak)) %>
+    <p class="<%= class_names("dashboard__streak-hint", "dashboard__streak-hint--won": @play_streak.reward_today) %>"><%= hint %></p>
+  <% end %>
+
   <% feeling = @tamagotchi_satisfaction.feeling %>
   <div class="dashboard__pet dashboard__pet--<%= feeling.downcase %>" data-tama-feeling="<%= feeling %>">
     <p class="dashboard__speech"><%= tama_speech(feeling) %></p>

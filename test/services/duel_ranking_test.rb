@@ -41,6 +41,7 @@ class DuelRankingTest < ActiveSupport::TestCase
     DuelCreator.new(challenger: @carol, opponent: @alice).call # still running
 
     assert_equal [@alice, @bob, @carol], DuelRanking.new.rivals_of(@alice).map(&:user)
+    
     assert_empty DuelRanking.new.rivals_of(@dave).reject { |row| row.user == @dave }
   end
 
