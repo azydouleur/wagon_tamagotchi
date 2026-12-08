@@ -11,6 +11,7 @@
   grid-template-areas:
     "gauges"
     "pet"
+    "daily"
     "recap"
     "actions";
   justify-content: center;
@@ -281,8 +282,13 @@
   }
 }
 
+// Compact card: one line, the daily missions come first
 .dashboard__recap {
   grid-area: recap;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
 }
 
 .dashboard__card-title {
@@ -291,39 +297,10 @@
   font-size: 1rem;
 }
 
-.dashboard__card-text {
+.dashboard__recap-meta {
   font-size: 0.75rem;
-  line-height: 1.6;
-  color: #d3d1c7;
-}
-
-.dashboard__notes {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.dashboard__note {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 8px 10px;
-  background: #f4ddae;
-  color: #1b1a2c;
-  font-size: 0.75rem;
-
-  white-space: nowrap;
-
-  &:first-child { box-shadow: 3px 3px 0 #8e5fe0; }
-}
-
-.dashboard__card-btn {
-  padding: 10px 0;
-  background: #fff;
-  color: #1b1a2c;
-  font-family: "Turret Road", sans-serif;
   font-weight: 700;
-  text-align: center;
+  color: #ffc65a;
 }
 
 .dashboard__actions {

@@ -1,0 +1,24 @@
+<%# Today's 3 missions (DailyMissions), on the dashboard %>
+<% done = missions.count(&:done?) %>
+<section class="dashboard__card daily" aria-labelledby="daily-title">
+  <header class="daily__header">
+    <h2 class="dashboard__card-title daily__title" id="daily-title">DAILY MISSIONS</h2>
+    <span class="daily__count"><%= done %>/<%= missions.size %></span>
+  </header>
+
+  <ul class="daily__list">
+    <% missions.each do |mission| %>
+      <li class="<%= class_names("daily__mission", "daily__mission--done": mission.done?) %>">
+        <span class="daily__check" aria-hidden="true"><%= mission.done? ? "✓" : "" %></span>
+        <span class="daily__name"><%= mission.title %></span>
+        <span class="daily__reward">
+          <%= mission.done? ? "+#{DailyMissions::REWARD}" : mission.progress_label %>
+        </span>
+      </li>
+    <% end %>
+  </ul>
+
+  <p class="daily__hint">
+    <%= done == missions.size ? "All done! New missions tomorrow." : "+#{DailyMissions::REWARD} coins per mission · new ones every day" %>
+  </p>
+</section>
