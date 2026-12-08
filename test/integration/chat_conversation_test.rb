@@ -185,6 +185,17 @@ class ChatConversationTest < ActionDispatch::IntegrationTest
     assert_select "button[data-chat-form-target=?]", "send"
   end
 
+  test "the quick replies stay under the latest message" do
+    answer_all_questions(@challenge, @user)
+    chat = Chat.find_or_create_for!(@challenge)
+    chat.messages.create!(role: Message::USER_ROLE, content: "What is a migration?")
+    chat.messages.create!(role: Message::ASSISTANT_ROLE, content: "It changes the schema.")
+
+    get challenge_chat_path(@challenge)
+
+    assert_select "#messages > #chat_quick_replies:last-child", 1
+  end
+
   private
 
   def create_player(email)

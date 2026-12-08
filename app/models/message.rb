@@ -37,7 +37,7 @@ class Message < ApplicationRecord
   private
 
   def broadcast_to_conversation
-    broadcast_append_to conversation_stream, target: "messages",
+    broadcast_before_to conversation_stream, target: "chat_quick_replies",
                         partial: "messages/message", locals: { message: self }
   end
 end
