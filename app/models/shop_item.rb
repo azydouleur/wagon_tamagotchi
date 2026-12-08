@@ -3,6 +3,9 @@
 class ShopItem
   attr_reader :key, :name, :slot, :price, :min_level, :min_percent
 
+  SNAKE_HAT_KEY = "snake_hat".freeze
+  SNAKE_HAT_GOAL = 25 # apples to eat in the Snake easter egg (shared/_snake_easter_egg)
+
   ITEMS = [
     { key: "cap", name: "Cap", slot: "head", price: 50 },
     { key: "boots", name: "Boots", slot: "feet", price: 80 },
@@ -13,11 +16,19 @@ class ShopItem
     # Developer items, unlocked at level 2
     { key: "duck_hat", name: "Duck hat", slot: "head", price: 100, min_level: 2 },
     { key: "headset", name: "Headset", slot: "head", price: 120, min_level: 2 },
-    { key: "rails_skates", name: "Rails skates", slot: "feet", price: 120, min_level: 2 }
+    { key: "rails_skates", name: "Rails skates", slot: "feet", price: 120, min_level: 2 },
+    # Secret item: won in the Snake easter egg, never sold, hidden until won
+    { key: SNAKE_HAT_KEY, name: "Snake hat", slot: "head", price: 0, secret: true }
   ].freeze
 
   def self.all
     ITEMS.map { |attributes| new(**attributes) }
+  end
+
+  # Items shown in the shop: secret items only once the player owns them
+  def self.visible_for(user)
+    owned = user.purchases.pluck(:item_key)
+    all.reject { |item| item.secret? && !owned.include?(item.key) }
   end
 
   # ShopItem.find("cap") => the Cap item, nil if the key is unknown
@@ -29,13 +40,19 @@ class ShopItem
     ITEMS.map { |attributes| attributes[:key] }
   end
 
-  def initialize(key:, name:, slot:, price:, min_level: nil, min_percent: nil)
+  def initialize(key:, name:, slot:, price:, min_level: nil, min_percent: nil, secret: false)
     @key = key
     @name = name
     @slot = slot
     @price = price
     @min_level = min_level
     @min_percent = min_percent
+    @secret = secret
+  end
+
+  # Secret items can't be bought, only won
+  def secret?
+    @secret
   end
 
   # Locked below min_level, or at min_level while the XP gauge is under min_percent.

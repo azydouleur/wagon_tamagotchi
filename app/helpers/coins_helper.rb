@@ -25,7 +25,9 @@ module CoinsHelper
   end
 
   # What the Tamagotchi wears, by slot: { "head" => #<Purchase cap> }
+  # Purchases of items that left the catalog (item nil) are skipped.
   def equipped_by_slot
-    shop_purchases.values.select(&:equipped?).index_by { |purchase| purchase.item.slot }
+    shop_purchases.values.select { |purchase| purchase.equipped? && purchase.item }
+                  .index_by { |purchase| purchase.item.slot }
   end
 end

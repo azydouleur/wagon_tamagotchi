@@ -1,7 +1,7 @@
 # Buys an item of the shop with the player's coins (CoinWallet).
 class PurchasesController < ApplicationController
   # Technical protection against repeated clicks or scripts
-  rate_limit to: 10, within: 1.minute, only: :create,
+  rate_limit to: 10, within: 1.minute, only: %i[create snake_reward],
              by: -> { current_user.id },
              with: -> { redirect_to shop_path, status: :see_other, alert: "Slow down a little! Try again in a minute." }
 
@@ -10,7 +10,8 @@ class PurchasesController < ApplicationController
   # POST /purchases
   def create
     item = ShopItem.find(params[:item_key])
-    return redirect_to(shop_path, status: :see_other, alert: "This item doesn't exist.") if item.nil?
+    # Secret items (Snake hat) can't be bought, only won
+    return redirect_to(shop_path, status: :see_other, alert: "This item doesn't exist.") if item.nil? || item.secret?
 
     purchase = current_user.purchases.new(item_key: item.key)
 
@@ -45,6 +46,14 @@ class PurchasesController < ApplicationController
     end
   end
 
+  # POST /purchases/snake_reward (JSON, called by snake_controller.js)
+  # Gives the secret Snake hat for free. With equip=1 the Tama also puts it on.
+  def snake_reward
+    purchase = find_or_create_snake_hat
+    purchase.equip! if params[:equip].present?
+    render json: { owned: true, equipped: purchase.equipped? }
+  end
+
   # PATCH /purchases/:id/equip
   def equip
     @purchase.equip!
@@ -62,5 +71,12 @@ class PurchasesController < ApplicationController
   # Scoped to the player: another player's purchase raises RecordNotFound -> 404
   def set_purchase
     @purchase = current_user.purchases.find(params[:id])
+  end
+
+  # Two requests at the same time can't create the hat twice (unique index)
+  def find_or_create_snake_hat
+    current_user.purchases.find_or_create_by!(item_key: ShopItem::SNAKE_HAT_KEY)
+  rescue ActiveRecord::RecordNotUnique, ActiveRecord::RecordInvalid
+    current_user.purchases.find_by!(item_key: ShopItem::SNAKE_HAT_KEY)
   end
 end

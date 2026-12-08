@@ -1,0 +1,54 @@
+<%# app/views/shared/_snake_easter_egg.html.erb
+    Snake game window, rendered inside the dashboard (pages/dashboard.html.erb),
+    which holds data-controller="snake": tap the pet 5 times, say YES -> Snake.
+    Eat ShopItem::SNAKE_HAT_GOAL apples to win the secret Snake hat
+    (PurchasesController#snake_reward). %>
+<div class="snake-overlay" data-snake-target="overlay">
+  <div class="snake-box">
+    <div class="snake-hd">
+      <div class="snake-hd__l">
+        <svg width="22" height="24" viewBox="0 0 26 28" aria-hidden="true">
+          <circle cx="13" cy="16" r="10" fill="#e7422f"/>
+          <path d="M13 7 Q13 2 18 2 Q18 7 13 7Z" fill="#5fae3a"/>
+        </svg>
+        <span data-snake-target="score">0</span>
+      </div>
+      <button type="button" class="snake-x" aria-label="Close" data-action="click->snake#close">✕</button>
+    </div>
+
+    <div class="snake-cvw" data-action="touchstart->snake#touchStart touchend->snake#touchEnd">
+      <canvas data-snake-target="canvas"></canvas>
+    </div>
+
+    <div class="snake-unlock" data-snake-target="unlock">
+      <div class="snake-unlock__card">
+        <span class="snake-unlock__badge">SECRET ITEM</span>
+        <div class="snake-unlock__stage">
+          <span class="snake-unlock__spark snake-unlock__spark--1" aria-hidden="true">+</span>
+          <span class="snake-unlock__spark snake-unlock__spark--2" aria-hidden="true">+</span>
+          <span class="snake-unlock__spark snake-unlock__spark--3" aria-hidden="true">+</span>
+          <%= image_tag "accessories/icons/snake_hat.svg", alt: "", class: "snake-unlock__icon" %>
+        </div>
+        <span class="snake-unlock__title">UNLOCKED!</span>
+        <span class="snake-unlock__name">SNAKE HAT</span>
+        <span class="snake-unlock__text"><%= ShopItem::SNAKE_HAT_GOAL %> apples eaten · now in your shop</span>
+        <div class="snake-unlock__btns">
+          <button type="button" class="shop__buy" data-action="click->snake#equip">EQUIP</button>
+          <button type="button" class="shop__buy shop__buy--owned" data-action="click->snake#continue">KEEP PLAYING</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="snake-pad">
+    <button type="button" class="snake-pad__u" aria-label="Up"    data-dir="u" data-action="pointerdown->snake#press">▲</button>
+    <button type="button" class="snake-pad__l" aria-label="Left"  data-dir="l" data-action="pointerdown->snake#press">◀</button>
+    <button type="button" class="snake-pad__d" aria-label="Down"  data-dir="d" data-action="pointerdown->snake#press">▼</button>
+    <button type="button" class="snake-pad__r" aria-label="Right" data-dir="r" data-action="pointerdown->snake#press">▶</button>
+  </div>
+
+  <div class="snake-msg" data-snake-target="message">
+    <span class="snake-msg__keys">Use the arrows, arrow keys or WASD to start</span>
+    <span class="snake-msg__touch">Swipe or tap an arrow to start</span>
+  </div>
+</div>

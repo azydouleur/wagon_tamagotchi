@@ -11,7 +11,11 @@ Rails.application.routes.draw do
   get "shop", to: "pages#shop", as: :shop
   # Buying an item of the shop: POST /purchases (item_key)
   # Wearing it: PATCH /purchases/:id/equip and /purchases/:id/unequip
+  # Secret Snake hat (Snake easter egg): POST /purchases/snake_reward
   resources :purchases, only: :create do
+    collection do
+      post :snake_reward
+    end
     member do
       patch :equip
       patch :unequip
