@@ -1,5 +1,7 @@
 # Coins of a player, computed by Ruby (no coins column): coins earned with the
-# quizzes minus the price of the items bought in the shop (purchases).
+# quizzes, the duels (Duel#coins_for) and the daily missions (DailyMissions,
+# 5 per mission), minus the price
+# of the items bought in the shop (purchases).
 # Coins are earned once a quiz is completed:
 #   2 coins per right answer + 5 bonus coins for a perfect quiz (5/5 = 15 coins).
 # About 5 good quizzes buy a first item of the shop (ShopItem prices: 40 to 300).
@@ -47,8 +49,8 @@ class CoinWallet
     @owned_keys ||= @user.purchases.pluck(:item_key)
   end
 
-    def earned
-    @earned ||= quiz_coins + duel_coins
+  def earned
+    @earned ||= quiz_coins + duel_coins + DailyMissions.new(@user).coins
   end
 
   private

@@ -2,6 +2,10 @@ ENV["RAILS_ENV"] ||= "test"
 require_relative "../config/environment"
 require "rails/test_help"
 
+# Daily mission coins depend on the day the tests run: off by default so the
+# coin tests stay exact. test/services/daily_missions_test.rb turns them on.
+DailyMissions.rewards_enabled = false
+
 module ActiveSupport
   class TestCase
     # Run tests in parallel with specified workers

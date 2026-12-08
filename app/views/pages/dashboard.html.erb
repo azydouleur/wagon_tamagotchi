@@ -36,22 +36,14 @@
     </button>
   </div>
 
+  <%= render "pages/daily_missions", missions: @daily_missions %>
+
+  <%# Compact on purpose: the daily missions come first %>
   <%= link_to recaps_path, class: "dashboard__card dashboard__recap" do %>
     <span class="dashboard__card-title">MODULE RECAP</span>
-    <span class="dashboard__card-text">Your AI study notes from every quiz, in one place.</span>
-    <% if @latest_recaps.any? %>
-      <span class="dashboard__notes">
-        <% @latest_recaps.each do |challenge| %>
-          <span class="dashboard__note">
-            <strong><%= challenge.category %> · LV <%= challenge.level %></strong>
-            <span><%= recap_day(challenge.created_at) %></span>
-          </span>
-        <% end %>
-      </span>
-    <% else %>
-      <span class="dashboard__card-text">Finish your first quiz to get a recap.</span>
-    <% end %>
-    <span class="dashboard__card-btn">ALL RECAPS ▸</span>
+    <span class="dashboard__recap-meta">
+      <%= @to_review_count.positive? ? "#{@to_review_count} to review" : "Study notes" %> ▸
+    </span>
   <% end %>
 
   <div class="dashboard__actions">
