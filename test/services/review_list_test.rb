@@ -4,6 +4,13 @@ require_relative "../support/chat_test_helpers"
 class ReviewListTest < ActiveSupport::TestCase
   include ChatTestHelpers
 
+  # A tiny bank: Ruby has 10 questions over 2 levels, SQL has 5.
+  LEVEL_1 = (1..5).map { |n| { "question" => "Question #{n}?" } }
+  BANK = {
+    "Ruby" => { 1 => LEVEL_1, 2 => (1..5).map { |n| { "question" => "Level 2 question #{n}?" } } },
+    "SQL" => { 1 => LEVEL_1 }
+  }.freeze
+
   setup do
     @user = create_player("review@example.com")
   end
@@ -72,18 +79,40 @@ class ReviewListTest < ActiveSupport::TestCase
     ruby_new = build_challenge(@user, category: "Ruby")
     answer_all_questions(ruby_new, @user, correct: 3)
 
-    review = ReviewList.new(@user)
+    review = ReviewList.new(@user, bank: BANK)
     assert_equal [ruby_new.id, sql.id, ruby_old.id], review.quizzes.map(&:id)
 
     ruby, sql_category = review.categories # order of Challenge::CATEGORIES
     assert_equal "Ruby", ruby.name
     assert_equal [ruby_new.id, ruby_old.id], ruby.quizzes.map(&:id)
     assert_equal [3, 5], ruby.quizzes.map(&:score)
-    assert_equal 80, ruby.percent # 8 right answers out of 10
+    assert_equal 3, ruby.mastered # latest answers: Question 1-3 right, 4-5 wrong
+    assert_equal 10, ruby.total
+    assert_equal 30, ruby.percent
 
     assert_equal "SQL", sql_category.name
     assert_equal 2, sql_category.quizzes.sole.level
-    assert_equal 40, sql_category.percent
+    assert_equal 40, sql_category.percent # 2 out of 5
+  end
+
+  test "the % covers every level of the bank, so it keeps growing at level 2" do
+    answer_all_questions(build_challenge(@user, category: "Ruby", level: 1), @user, correct: 5)
+    assert_equal 50, ReviewList.new(@user, bank: BANK).categories.sole.percent
+
+    level_2 = build_challenge(@user, category: "Ruby", level: 2)
+    level_2.questions.order(:id).each.with_index(1) { |question, n| question.update!(content: "Level 2 question #{n}?") }
+    answer_all_questions(level_2, @user, correct: 5)
+
+    assert_equal 100, ReviewList.new(@user, bank: BANK).categories.sole.percent
+  end
+
+  test "only bank questions count, so the % never goes over 100" do
+    challenge = build_challenge(@user, category: "SQL")
+    challenge.questions.order(:id).first.update!(content: "Removed from the bank?")
+    answer_all_questions(challenge, @user, correct: 5)
+
+    sql = ReviewList.new(@user, bank: BANK).categories.sole
+    assert_equal [4, 5, 80], [sql.mastered, sql.total, sql.percent]
   end
 
   test "a quiz goes straight into the recap route" do

@@ -1,8 +1,8 @@
 # Builds the "Module recap" page from the player's finished quizzes:
 #   - to_review: questions whose LATEST attempt was wrong (missed and not passed since);
 #     the page shows only the top 5 (`priorities`);
-#   - categories: one summary per category (quizzes played, % of correct answers,
-#     finished quizzes newest first).
+#   - categories: one summary per category (quizzes played, mastery of the
+#     category's whole question bank, finished quizzes newest first).
 #
 # Everything is computed by Ruby from the stored answers (score 1 = correct),
 # in a single SQL query, without any AI call.
@@ -23,14 +23,19 @@ class ReviewList
   # whose recap page explains it.
   Item = Struct.new(:category, :question, :misses, :last_missed_at, :challenge_id, keyword_init: true)
 
-  Category = Struct.new(:name, :quizzes, :correct, :total, keyword_init: true) do
+  # `mastered`: bank questions of the category (levels 1, 2 and 3 together)
+  # whose latest answer is right; `total`: all the bank questions of the category.
+  # So the % keeps growing when the player moves up to level 2 and 3.
+  Category = Struct.new(:name, :quizzes, :mastered, :total, keyword_init: true) do
     def percent
-      total.zero? ? 0 : (correct * 100.0 / total).round
+      total.zero? ? 0 : (mastered * 100.0 / total).round
     end
   end
 
-  def initialize(user)
+  # `bank`: the quiz bank, injectable for tests (loaded only when needed).
+  def initialize(user, bank: nil)
     @user = user
+    @bank = bank
   end
 
   # Finished quizzes, newest first (used by the dashboard and the recap page).
@@ -49,8 +54,7 @@ class ReviewList
 
   # Every question to revisit, all categories mixed.
   def to_review
-    @to_review ||= finished_rows
-      .group_by { |row| [row[:category], row[:question]] }
+    @to_review ||= attempts_by_question
       .filter_map { |(category, question), attempts| review_item(category, question, attempts) }
   end
 
@@ -66,22 +70,37 @@ class ReviewList
 
   # Category summaries, in the order of Challenge::CATEGORIES.
   def categories
-    @categories ||= begin
-      rows_by_category = finished_rows.group_by { |row| row[:category] }
-
-      sort_by_category(quizzes.group_by(&:category)).map do |name, category_quizzes|
-        rows = rows_by_category.fetch(name, [])
-        Category.new(name: name, quizzes: category_quizzes,
-                     correct: rows.count { |row| row[:correct] }, total: rows.size)
+    @categories ||= sort_by_category(quizzes.group_by(&:category)).map do |name, category_quizzes|
+      bank_questions = bank_questions_by_category.fetch(name, [])
+      mastered = bank_questions.count do |question|
+        attempts = attempts_by_question[[name, question]]
+        attempts&.last&.fetch(:correct)
       end
+
+      Category.new(name: name, quizzes: category_quizzes,
+                   mastered: mastered, total: bank_questions.size)
     end
   end
 
   private
 
+  # { ["Ruby", "Question text"] => [attempts, oldest first] }
+  def attempts_by_question
+    @attempts_by_question ||= finished_rows
+      .group_by { |row| [row[:category], row[:question]] }
+      .transform_values { |attempts| attempts.sort_by { |row| [row[:answered_at], row[:id]] } }
+  end
+
+  # { "Ruby" => ["question text", ...] }: every level of the bank together.
+  # Only bank questions count, so the % can never go over 100.
+  def bank_questions_by_category
+    @bank_questions_by_category ||= (@bank || ChallengeBuilder.bank).to_h do |category, levels|
+      [category, levels.values.flatten.map { |entry| entry["question"] }.uniq]
+    end
+  end
+
   # Nil when the latest attempt is correct: the question was passed since.
   def review_item(category, question, attempts)
-    attempts = attempts.sort_by { |row| [row[:answered_at], row[:id]] }
     return if attempts.last[:correct]
 
     Item.new(category: category, question: question,
