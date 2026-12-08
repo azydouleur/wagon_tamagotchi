@@ -8,6 +8,7 @@ class PagesController < ApplicationController
     @tamagotchi_satisfaction = TamagotchiSatisfaction.new(current_user)
     @streak = PlayStreak.new(current_user).days
     @latest_recaps = ReviewList.new(current_user).quizzes.first(2)
+    @pending_duels_count = Duel.pending_count_for(current_user)
   end
 
   # GET /recaps

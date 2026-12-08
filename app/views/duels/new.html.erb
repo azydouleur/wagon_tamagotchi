@@ -1,0 +1,24 @@
+<% content_for :body_class, "dashboard-layout" %>
+<div class="subpage subpage--narrow">
+  <header class="subpage__header">
+    <%= link_to "◂", duels_path, class: "subpage__back", aria: { label: "Back to your duels" },
+                data: { sound: "ui-back" } %>
+    <h1 class="subpage__title">NEW DUEL</h1>
+    <span class="subpage__spacer"></span>
+  </header>
+
+  <% if @players.any? %>
+    <ul class="duel-list">
+      <% @players.each do |player| %>
+        <li class="duel-list__item">
+          <%# Never display emails: only the pet name %>
+          <span><%= tama_name_for(player) %> · LV <%= player.level || 1 %></span>
+          <%= button_to "CHALLENGE", duels_path(opponent_id: player.id), class: "btn-pixel btn-pixel--compact",
+                        data: { sound: "quiz-start" } %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="subpage__empty">No other player yet.</p>
+  <% end %>
+</div>

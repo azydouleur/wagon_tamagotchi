@@ -41,6 +41,7 @@ class LevelProgress
     correct = @user.user_answers
                    .joins(answer: { question: :challenge })
                    .where(answers: { score: Answer::CORRECT_SCORE }, challenges: { level: level })
+                   .where.not(challenges: { id: Duel.quiz_ids })
                    .pluck("challenges.category", "questions.content")
 
     questions(level) & correct

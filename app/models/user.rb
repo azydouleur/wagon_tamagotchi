@@ -1,4 +1,7 @@
 class User < ApplicationRecord
+  # Declared before :challenges, so duels are deleted first (foreign keys)
+  has_many :sent_duels, class_name: "Duel", foreign_key: :challenger_id, dependent: :destroy
+  has_many :received_duels, class_name: "Duel", foreign_key: :opponent_id, dependent: :destroy
   has_many :challenges, dependent: :destroy
   has_many :user_answers, dependent: :destroy
   has_many :purchases, dependent: :destroy

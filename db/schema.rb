@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_04_134500) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_094949) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -39,6 +39,19 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_134500) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["challenge_id"], name: "index_chats_on_challenge_id"
+  end
+
+  create_table "duels", force: :cascade do |t|
+    t.bigint "challenger_id", null: false
+    t.bigint "opponent_id", null: false
+    t.bigint "challenger_challenge_id", null: false
+    t.bigint "opponent_challenge_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["challenger_challenge_id"], name: "index_duels_on_challenger_challenge_id", unique: true
+    t.index ["challenger_id"], name: "index_duels_on_challenger_id"
+    t.index ["opponent_challenge_id"], name: "index_duels_on_opponent_challenge_id", unique: true
+    t.index ["opponent_id"], name: "index_duels_on_opponent_id"
   end
 
   create_table "messages", force: :cascade do |t|
@@ -267,6 +280,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_04_134500) do
   add_foreign_key "answers", "questions"
   add_foreign_key "challenges", "users"
   add_foreign_key "chats", "challenges"
+  add_foreign_key "duels", "challenges", column: "challenger_challenge_id"
+  add_foreign_key "duels", "challenges", column: "opponent_challenge_id"
+  add_foreign_key "duels", "users", column: "challenger_id"
+  add_foreign_key "duels", "users", column: "opponent_id"
   add_foreign_key "messages", "chats"
   add_foreign_key "purchases", "users"
   add_foreign_key "questions", "challenges"

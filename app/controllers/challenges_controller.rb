@@ -51,6 +51,7 @@ class ChallengesController < ApplicationController
     correct_question_ids = @challenge.correct_answers.pluck("answers.question_id")
     @results = @questions.map { |question| correct_question_ids.include?(question.id) }
     @score = @challenge.score
+    @duel = Duel.for_challenge(@challenge)
   end
 
   # GET /challenges/:id/recap

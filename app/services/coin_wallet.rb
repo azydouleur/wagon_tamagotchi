@@ -47,14 +47,26 @@ class CoinWallet
     @owned_keys ||= @user.purchases.pluck(:item_key)
   end
 
+    def earned
+    @earned ||= quiz_coins + duel_coins
+  end
+
+  private
+
   # One SQL query: for each challenge of the player, how many questions were
   # answered and how many correctly. Only completed challenges earn coins.
-  def earned
-    @earned ||= UserAnswer.joins(answer: :question)
-                          .where(user_id: @user.id)
-                          .group("questions.challenge_id")
-                          .pluck(Arel.sql("COUNT(DISTINCT questions.id)"),
-                                 Arel.sql("COUNT(DISTINCT CASE WHEN answers.score = #{Answer::CORRECT_SCORE} THEN questions.id END)"))
-                          .sum { |answered, correct| answered == Challenge::QUESTIONS_COUNT ? self.class.coins_for_score(correct) : 0 }
+  # Duel quizzes are excluded: they only pay through duel_coins.
+  def quiz_coins
+    UserAnswer.joins(answer: :question)
+              .where(user_id: @user.id)
+              .where.not(questions: { challenge_id: Duel.quiz_ids })
+              .group("questions.challenge_id")
+              .pluck(Arel.sql("COUNT(DISTINCT questions.id)"),
+                     Arel.sql("COUNT(DISTINCT CASE WHEN answers.score = #{Answer::CORRECT_SCORE} THEN questions.id END)"))
+              .sum { |answered, correct| answered == Challenge::QUESTIONS_COUNT ? self.class.coins_for_score(correct) : 0 }
+  end
+
+  def duel_coins
+    Duel.involving(@user).sum { |duel| duel.coins_for(@user) }
   end
 end
