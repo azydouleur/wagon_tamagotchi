@@ -5,9 +5,12 @@ class DuelsController < ApplicationController
              with: -> { redirect_to duels_path, status: :see_other, alert: "Slow down a little! Try again in a minute." }
 
   # GET /duels
+  # Ranking at the top (the player + their rivals), then the player's duels.
   def index
+    @ranking = DuelRanking.new
+    @me = @ranking.row_for(current_user)
+    @rivals = @ranking.rivals_of(current_user)
     @duels = Duel.involving(current_user).includes(:challenger, :opponent).order(id: :desc)
-    @points = DuelPoints.new(current_user).total
   end
 
   # GET /duels/new

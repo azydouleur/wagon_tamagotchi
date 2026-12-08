@@ -1,5 +1,5 @@
 # Duel points of a player, separate from XP and coins.
-# The future ranking page can reuse this class.
+# Same calculation as the ranking page (DuelRanking), so both always agree.
 #
 #   DuelPoints.new(user).total # => 30
 class DuelPoints
@@ -8,6 +8,6 @@ class DuelPoints
   end
 
   def total
-    Duel.involving(@user).sum { |duel| duel.points_for(@user).to_i }
+    DuelRanking.new(users: [@user]).row_for(@user).points
   end
 end

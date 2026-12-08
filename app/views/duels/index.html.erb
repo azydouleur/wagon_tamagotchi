@@ -7,9 +7,52 @@
     <span class="subpage__spacer"></span>
   </header>
 
-  <p class="duel-points">MY DUEL POINTS: <%= @points %></p>
+  <%# MY RANKING: computed by DuelRanking from the finished duels %>
+  <section class="ranking-me" aria-label="My ranking">
+    <dl class="ranking-me__grid">
+      <dt>NAME</dt><dd><%= truncate(tama_name_for(current_user), length: 14) %></dd>
+      <dt>RANK</dt><dd>#<%= @me.rank %></dd>
+      <dt>POINTS</dt><dd><%= @me.points %></dd>
+      <dt>W/T/L</dt><dd><%= @me.wins %>/<%= @me.ties %>/<%= @me.losses %></dd>
+    </dl>
+  </section>
+
+  <details class="ranking" open>
+    <summary class="ranking__summary">RIVALS</summary>
+    <% if @rivals.size > 1 %>
+      <table class="ranking__table">
+        <thead>
+          <tr><th>RANK</th><th>NAME</th><th>WINS</th><th>POINTS</th><th><span class="visually-hidden">Duel</span></th></tr>
+        </thead>
+        <tbody>
+          <% @rivals.each do |row| %>
+            <% me = row.user == current_user %>
+            <tr class="<%= class_names("ranking__row", "ranking__row--me": me) %>">
+              <td><%= row.rank %></td>
+              <td class="ranking__name"><%= truncate(tama_name_for(row.user), length: 14) %></td>
+              <td><%= row.wins %></td>
+              <td><%= row.points %></td>
+              <td>
+                <% unless me %>
+                  <%# Rematch, unless a duel with this player is still running %>
+                  <%= button_to "⚔", duels_path(opponent_id: row.user.id),
+                                class: "ranking__duel", disabled: @ranking.running_between?(current_user, row.user),
+                                aria: { label: "Challenge #{tama_name_for(row.user)}" },
+                                data: { sound: "quiz-start" } %>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% else %>
+      <p class="ranking__empty">No rival yet. Your first duel adds one here.</p>
+    <% end %>
+  </details>
 
   <%= link_to "NEW DUEL", new_duel_path, class: "btn-pixel" %>
+
+  <h2 class="ranking__summary">MY DUELS</h2>
 
   <% if @duels.any? %>
     <ul class="duel-list">
