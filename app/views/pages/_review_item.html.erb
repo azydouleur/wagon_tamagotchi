@@ -2,7 +2,7 @@
 <li class="review__item">
   <span class="review__question" title="<%= item.question %>">✕ <%= truncate(item.question, length: 110) %></span>
   <span class="review__footer">
-    <span class="review__misses"><%= item.category %> · missed <%= item.misses %>×</span>
+    <span class="review__misses"><%= item.category %> · LV<%= item.level %> · missed <%= item.misses %>×</span>
     <%= link_to "Explanation ▸", recap_challenge_path(item.challenge_id), class: "review__link" %>
   </span>
 </li>

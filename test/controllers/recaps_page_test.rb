@@ -19,7 +19,7 @@ class RecapsPageTest < ActionDispatch::IntegrationTest
     assert_response :success
     assert_select ".review__item", 1
     assert_select ".review__question", text: /Question 5\?/
-    assert_select ".review__misses", text: /Ruby · missed 1×/
+    assert_select ".review__misses", text: /Ruby · LV1 · missed 1×/
     assert_select ".review__item a[href=?]", recap_challenge_path(challenge)
     assert_select ".review__subtitle", 0 # 5 questions or fewer: no "top 5" line
   end
