@@ -3,10 +3,16 @@
 .dashboard__actions {
   flex-wrap: wrap;
 
-  // The DUELS button takes its own row under PLAY / RESUME
-  .dashboard__duels {
-    position: relative;
+  // RESUME takes its own row above PLAY / DUEL
+  .dashboard__resume {
     flex: 0 0 100%;
+  }
+
+  // PLAY and DUEL share the same row with the same width
+  .dashboard__duels {
+    position: relative; // anchors the badge
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 

@@ -48,11 +48,11 @@
 
   <div class="dashboard__actions">
     <% if resumable_challenge %>
-      <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
+      <%= link_to "RESUME", resume_challenges_path, class: "btn-pixel dashboard__resume", data: { sound: "quiz-start" } %>
     <% end %>
     <%= button_to "PLAY", challenges_path, class: "btn-pixel", data: { sound: "quiz-start" } %>
     <%= link_to duels_path, class: "btn-pixel dashboard__duels" do %>
-      DUELS
+      DUEL
       <%= render "duels/badge", count: @pending_duels_count %>
     <% end %>
   </div>
