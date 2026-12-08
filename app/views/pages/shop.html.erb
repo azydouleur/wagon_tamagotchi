@@ -35,7 +35,7 @@
           <%= render "shop/icon", key: item.key %>
           <span class="shop__item-name"><%= item.name.upcase %></span>
           <% if item.locked_for?(current_user) %>
-            <span class="shop__item-lock">UNLOCK AT LV <%= item.min_level %></span>
+            <span class="shop__item-lock">UNLOCK AT <%= item.unlock_requirement.upcase %></span>
           <% else %>
             <%# Coins: CoinWallet. Buying: PurchasesController %>
             <% if (purchase = shop_purchases[item.key]) %>

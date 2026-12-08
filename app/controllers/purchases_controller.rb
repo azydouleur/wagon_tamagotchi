@@ -37,7 +37,7 @@ class PurchasesController < ApplicationController
     when :owned
       redirect_to shop_path, status: :see_other, alert: "You already own the #{item.name.downcase}."
     when :locked
-      redirect_to shop_path, status: :see_other, alert: "The #{item.name.downcase} unlocks at level #{item.min_level}."
+      redirect_to shop_path, status: :see_other, alert: "The #{item.name.downcase} unlocks at #{item.unlock_requirement}."
     when :too_expensive
       redirect_to shop_path, status: :see_other, alert: "Not enough coins for the #{item.name.downcase} yet."
     else

@@ -31,10 +31,10 @@ class Purchase < ApplicationRecord
 
   private
 
-  # The crown needs level 5 (ShopItem#locked_for?)
+  # The crown needs level 3 at 80% (ShopItem#locked_for?)
   def item_unlocked
     return if item.nil? || user.nil?
 
-    errors.add(:item_key, "is locked until level #{item.min_level}") if item.locked_for?(user)
+    errors.add(:item_key, "is locked until #{item.unlock_requirement}") if item.locked_for?(user)
   end
 end
