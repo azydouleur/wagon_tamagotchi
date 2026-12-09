@@ -87,9 +87,9 @@ bin/ci           # style, security checks, tests and seeds
 
 Built by four developers during the [Le Wagon](https://www.lewagon.com) bootcamp, using feature branches and pull requests.
 
-| Developer | Main contributions |
-| --- | --- |
-| Quentin Curnier | _to complete_ |
-| Antoine Garnier | _to complete_ |
-| Caspar Waskönig | _to complete_ |
-| Nassurdine Younoussa | _to complete_ |
+- [Quentin Curnier](https://github.com/azydouleur)
+- [Antoine Garnier](https://github.com/antoinegpro)
+- [Caspar Waskoenig](https://github.com/casparWa)
+- [Nassurdine Younoussa](https://github.com/nassurdiney)
+
+**How we worked:** feature branches, pull requests reviewed by teammates, no direct push to `master`, and a shared checklist (`bin/ci`) before each merge.
