@@ -1,8 +1,8 @@
-<div class="gauge" role="meter" aria-label="<%= label %>"
-     aria-valuemin="0" aria-valuemax="100" aria-valuenow="<%= percent %>">
+<%= tag.div id: local_assigns[:id], class: "gauge", role: "meter",
+            aria: { label: label, valuemin: 0, valuemax: 100, valuenow: percent } do %>
   <p class="gauge__title"><%= title %></p>
   <p class="gauge__label"><%= label %></p>
   <div class="gauge__track">
     <div class="gauge__fill" style="width: <%= percent %>%"></div>
   </div>
-</div>
+<% end %>

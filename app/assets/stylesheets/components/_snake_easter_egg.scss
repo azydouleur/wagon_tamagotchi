@@ -68,8 +68,8 @@ $snake-star: #e6d3a3;
 // ---------- Arrow buttons under the board (computer and phone) ----------
 .snake-pad {
   display: grid;
-  grid-template-columns: repeat(3, 56px);
-  grid-template-rows: repeat(2, 56px);
+  grid-template-columns: repeat(3, 65px);
+  grid-template-rows: repeat(2, 65px);
   gap: 8px;
   button {
     background: $snake-card; border: 2px solid $snake-border; border-radius: 0;

@@ -34,6 +34,12 @@ class TamagotchiSatisfaction
     FEELING_RANK[feeling] < FEELING_RANK[previous_feeling]
   end
 
+  def activity_at(excluding_challenge_id: nil)
+    return last_completed_at(excluding_challenge_id) || @user.created_at if excluding_challenge_id
+
+    @activity_at ||= last_completed_at(nil) || @user.created_at
+  end
+
   def reward_completion!(challenge, at:)
     score = score_at(at, excluding_challenge_id: challenge.id)
     @user.update!(satisfaction: [score + 1, MAX_SCORE].min)
@@ -43,7 +49,7 @@ class TamagotchiSatisfaction
 
   def score_at(time, excluding_challenge_id: nil)
     # The stored score is the balance at the last completed quiz.
-    last_activity_at = last_completed_at(excluding_challenge_id) || @user.created_at
+    last_activity_at = activity_at(excluding_challenge_id: excluding_challenge_id)
     elapsed_intervals = [time - last_activity_at, 0].max.div(INACTIVITY_INTERVAL)
     starting_balance = (@user.satisfaction || STARTING_SCORE).clamp(0, MAX_SCORE)
     [starting_balance - (elapsed_intervals * INACTIVITY_PENALTY), 0].max

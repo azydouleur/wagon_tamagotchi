@@ -4,7 +4,8 @@
   id="tamagotchi-notifications"
   data-turbo-permanent
   data-controller="tamagotchi-notifications"
-  data-tamagotchi-notifications-url-value="<%= tamagotchi_status_path %>">
+  data-tamagotchi-notifications-url-value="<%= tamagotchi_status_path %>"
+  data-action="turbo:load@document->tamagotchi-notifications#check visibilitychange@document->tamagotchi-notifications#check">
 
   <div
     class="alert alert-warning alert-dismissible

@@ -1,4 +1,5 @@
 import { Controller } from "@hotwired/stimulus"
+import { Turbo } from "@hotwired/turbo-rails"
 
 export default class extends Controller {
   static targets = ["alert", "message"]
@@ -21,13 +22,14 @@ export default class extends Controller {
   }
 
   async check() {
-    if (this.checking) return
+    if (this.checking || document.hidden) return
 
     this.checking = true
     const signal = this.abortController.signal
+    const dashboard = document.querySelector(".dashboard")
 
     try {
-      const response = await fetch(this.urlValue, {
+      const response = await fetch(this.statusUrl(dashboard), {
         headers: { Accept: "application/json" },
         cache: "no-store",
         signal
@@ -36,10 +38,18 @@ export default class extends Controller {
       if (!response.ok || response.redirected) return
 
       const data = await response.json()
+      if (signal.aborted) return
 
-      if (data.notification && !signal.aborted) {
+      if (data.dashboard_updates && dashboard === document.querySelector(".dashboard")) {
+        Turbo.renderStreamMessage(data.dashboard_updates)
+      }
+
+      if (data.notification) {
+        this.notificationFeeling = data.feeling
         this.messageTarget.textContent = data.notification
         this.alertTarget.classList.remove("d-none")
+      } else if (this.notificationFeeling && this.notificationFeeling !== data.feeling) {
+        this.dismiss()
       }
     } catch (error) {
       if (error.name !== "AbortError") {
@@ -50,7 +60,17 @@ export default class extends Controller {
     }
   }
 
+  statusUrl(dashboard) {
+    const url = new URL(this.urlValue, window.location.origin)
+    const gauge = dashboard?.querySelector("#dashboard-satisfaction")
+    const pet = dashboard?.querySelector("#dashboard-pet")
+    if (gauge) url.searchParams.set("dashboard_percent", gauge.getAttribute("aria-valuenow"))
+    if (pet) url.searchParams.set("dashboard_feeling", pet.dataset.tamaFeeling)
+    return url
+  }
+
   dismiss() {
+    this.notificationFeeling = null
     this.alertTarget.classList.add("d-none")
   }
 }
