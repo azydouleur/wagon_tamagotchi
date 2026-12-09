@@ -80,7 +80,6 @@ The optional `AI_COMPANION_MODEL` variable changes the model used by the compani
 
 ```bash
 bin/rails test   # test suite
-bin/ci           # style, security checks, tests and seeds
 ```
 
 ## Team
@@ -92,4 +91,4 @@ Built by four developers during the [Le Wagon](https://www.lewagon.com) bootcamp
 - [Caspar Waskoenig](https://github.com/casparWa)
 - [Nassurdine Younoussa](https://github.com/nassurdiney)
 
-**How we worked:** feature branches, pull requests reviewed by teammates, no direct push to `master`, and a shared checklist (`bin/ci`) before each merge.
+**How we worked:** feature branches, pull requests reviewed by teammates, no direct push to `master`, and test (`bin/rails test`) before each merge.
