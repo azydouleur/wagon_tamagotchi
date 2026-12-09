@@ -9,6 +9,8 @@ Rails.application.routes.draw do
   # Dashboard extras: list of all AI recaps, the shop, renaming the pet
   get "recaps", to: "pages#recaps", as: :recaps
   get "shop", to: "pages#shop", as: :shop
+  # Terms of use: public, readable before signing up
+  get "terms", to: "pages#terms", as: :terms
   # Buying an item of the shop: POST /purchases (item_key)
   # Wearing it: PATCH /purchases/:id/equip and /purchases/:id/unequip
   # Secret Snake hat (Snake easter egg): POST /purchases/snake_reward

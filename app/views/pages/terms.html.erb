@@ -1,0 +1,49 @@
+<% content_for :body_class, "dashboard-layout" if user_signed_in? %>
+<div class="subpage subpage--narrow terms">
+  <header class="subpage__header">
+    <%= link_to "◂", user_signed_in? ? edit_user_registration_path : root_path,
+                class: "subpage__back", aria: { label: "Back" } %>
+    <h1 class="subpage__title">TERMS OF USE</h1>
+    <span class="subpage__spacer"></span>
+  </header>
+
+  <p class="subpage__intro">Last updated: December 9, 2026</p>
+
+  <section class="terms__section">
+    <h2 class="terms__title">1. About Tamagot.me</h2>
+    <p>Tamagot.me is a student project built at Le Wagon. It is free, provided as it is, for learning and demonstration. We do our best to keep it running, but we can't promise it will always be available or free of bugs.</p>
+  </section>
+
+  <section class="terms__section">
+    <h2 class="terms__title">2. Your account</h2>
+    <p>One account per person. Keep your password to yourself: you are responsible for what happens with your account.</p>
+    <p>You can delete your account at any time with "Cancel my account" in the settings. It deletes your Tama and everything linked to it: quizzes, answers, chats, items and duels.</p>
+  </section>
+
+  <section class="terms__section">
+    <h2 class="terms__title">3. Your data</h2>
+    <p>We keep what the game needs: your email, your Tama's name, your answers, your messages to your Tama, your items and your duels. Your password is never stored in plain text.</p>
+    <p>The app is hosted on Heroku. We never sell your data, show ads or track you on other websites.</p>
+  </section>
+
+  <section class="terms__section">
+    <h2 class="terms__title">4. The AI companion</h2>
+    <p>Your messages to your Tama and your quiz results are sent to OpenAI to write the chat replies and your study notes. Don't share personal or sensitive information in the chat.</p>
+    <p>The AI can make mistakes: double-check what it says. Your scores, XP and levels are always calculated by the app, never by the AI.</p>
+  </section>
+
+  <section class="terms__section">
+    <h2 class="terms__title">5. Coins and items</h2>
+    <p>Coins and shop items are virtual. They cannot be bought with real money and have no value outside the game.</p>
+  </section>
+
+  <section class="terms__section">
+    <h2 class="terms__title">6. Fair play</h2>
+    <p>Pick a friendly name for your Tama, play your own quizzes and duels, and don't try to cheat or overload the chat. We may remove content or accounts that break these rules.</p>
+  </section>
+
+  <section class="terms__section">
+    <h2 class="terms__title">7. Changes</h2>
+    <p>These terms may change as the app evolves. The date at the top shows the latest version.</p>
+  </section>
+</div>
