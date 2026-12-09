@@ -1,5 +1,5 @@
 Rails.application.routes.draw do
-  devise_for :users
+  devise_for :users, controllers: { sessions: "users/sessions" }
   # Logged-in players land on the dashboard, visitors see the welcome page
   authenticated :user do
     root to: "pages#dashboard", as: :authenticated_root
