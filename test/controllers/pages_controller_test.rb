@@ -136,6 +136,6 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select ".shop__pet-img img[src*=?]", "tamagotchi_teen_full"
-    assert_select ".shop__item", ShopItem::ITEMS.size
+    assert_select ".shop__item", ShopItem.visible_for(@user).size
   end
 end
