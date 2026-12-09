@@ -1,7 +1,11 @@
 class PagesController < ApplicationController
-  skip_before_action :authenticate_user!, only: [ :home ]
+  skip_before_action :authenticate_user!, only: [ :home, :terms ]
 
   def home
+  end
+
+  # GET /terms — static page, linked from the settings
+  def terms
   end
 
   def dashboard
